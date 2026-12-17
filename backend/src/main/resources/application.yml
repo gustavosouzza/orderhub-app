@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: orderhub-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/orderhub}
+    username: ${DATABASE_USERNAME:orderhub}
+    password: ${DATABASE_PASSWORD:orderhub}
+    hikari:
+      maximum-pool-size: ${DATABASE_POOL_SIZE:5}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        default_batch_fetch_size: 50
+  flyway:
+    enabled: true
+  # SMTP dos e-mails. Local: Mailpit do docker compose (caixa em http://localhost:8025).
+  # Produção: preencha MAIL_* com o SMTP do Resend, Brevo etc.
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${MAIL_SMTP_STARTTLS:false}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+  thymeleaf:
+    check-template-location: false
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  # O SMTP é opcional: sem isto, o /actuator/health fica DOWN quando não há servidor de e-mail
+  # (e o Render reprovaria o deploy).
+  health:
+    mail:
+      enabled: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  jwt:
+    # Gere um segredo forte em produção: openssl rand -base64 48
+    secret: ${JWT_SECRET:dev-secret-change-me-dev-secret-change-me-dev-secret-change-me}
+    access-token-ttl: ${JWT_ACCESS_TTL:15m}
+    refresh-token-ttl: ${JWT_REFRESH_TTL:7d}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  public-api-url: ${PUBLIC_API_URL:http://localhost:8080}
+  orders:
+    payment-timeout: ${ORDER_PAYMENT_TIMEOUT:30m}
+    expiration-check-interval: ${ORDER_EXPIRATION_CHECK_INTERVAL:60000}
+  payment:
+    # stripe = usa a API do Stripe (modo teste); fake = simulador local, sem chaves
+    provider: ${PAYMENT_PROVIDER:fake}
+    fake:
+      webhook-secret: ${FAKE_WEBHOOK_SECRET:fake-webhook-secret-for-local-demo}
+    stripe:
+      secret-key: ${STRIPE_SECRET_KEY:}
+      webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+      currency: ${STRIPE_CURRENCY:brl}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+  mail:
+    # false desliga os e-mails (o pedido funciona igual)
+    enabled: ${MAIL_ENABLED:true}
+    from: ${MAIL_FROM:OrderHub <pedidos@orderhub.dev>}

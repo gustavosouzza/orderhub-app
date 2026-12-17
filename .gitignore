@@ -1,0 +1,16 @@
+# Java
+backend/target/
+*.iml
+.idea/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+
+# Ambiente
+.env
+*.local
+.DS_Store

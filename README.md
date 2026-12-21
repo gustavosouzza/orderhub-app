@@ -240,6 +240,3 @@ As fotos do cardápio ficam em `frontend/public/produtos/` e vêm do [Pexels](ht
 | Brownie com sorvete | `brownie.jpg` | [pexels.com/photo/683499](https://www.pexels.com/photo/683499/) |
 | Petit gâteau | `petit-gateau.jpg` | [pexels.com/photo/27819686](https://www.pexels.com/photo/27819686/) |
 
-## Licença
-
-MIT

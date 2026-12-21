@@ -1,0 +1,12 @@
+UPDATE products SET image_url = '/produtos/x-burger.jpg' WHERE name = 'X-Burger artesanal' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/x-bacon.jpg' WHERE name = 'X-Bacon duplo' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/frango-crispy.jpg' WHERE name = 'Frango crispy' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/veggie-burger.jpg' WHERE name = 'Veggie burger' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/batata-frita.jpg' WHERE name = 'Batata frita' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/onion-rings.jpg' WHERE name = 'Onion rings' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/coxinha.jpg' WHERE name = 'Coxinha de frango (6 un.)' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/refrigerante.jpg' WHERE name = 'Refrigerante lata' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/suco-laranja.jpg' WHERE name = 'Suco natural de laranja' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/milkshake.jpg' WHERE name = 'Milkshake de chocolate' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/brownie.jpg' WHERE name = 'Brownie com sorvete' AND image_url IS NULL;
+UPDATE products SET image_url = '/produtos/petit-gateau.jpg' WHERE name = 'Petit gâteau' AND image_url IS NULL;

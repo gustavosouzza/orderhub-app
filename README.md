@@ -8,7 +8,7 @@ Plataforma de pedidos e pagamentos full stack, demonstrada como um delivery de l
 ![React 19](https://img.shields.io/badge/React-19-61DAFB)
 ![Cobertura](https://img.shields.io/badge/cobertura-85%25-brightgreen)
 
-**[Ver ao vivo](https://SEU-FRONT.vercel.app)** · **[Swagger da API](https://SEU-BACK.onrender.com/swagger-ui.html)**
+**[Ver ao vivo](https://orderhub-app-six.vercel.app/)** · **[Swagger da API](https://orderhub-api-2cyr.onrender.com/swagger-ui.html)**
 
 > A API roda no plano gratuito do Render, que dorme após 15 minutos sem acesso. A primeira requisição pode levar até 1 minuto; as seguintes são rápidas.
 

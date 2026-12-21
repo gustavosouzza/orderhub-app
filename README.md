@@ -12,7 +12,7 @@ Plataforma de pedidos e pagamentos full stack, demonstrada como um delivery de l
 
 > A API roda no plano gratuito do Render, que dorme após 15 minutos sem acesso. A primeira requisição pode levar até 1 minuto; as seguintes são rápidas.
 
-![Fluxo de compra](docs/fluxo-de-compra.gif)
+![Fluxo de compra](docs/orderhub-fluxo.gif)
 
 ## Teste em 1 minuto
 

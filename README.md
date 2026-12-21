@@ -26,7 +26,7 @@ No checkout do Stripe, use o cartão de teste `4242 4242 4242 4242`, qualquer da
 ## Funcionalidades
 
 - Cadastro e login com JWT (access token de 15 min + refresh token de 7 dias), perfis `CUSTOMER` e `ADMIN`
-- Cardápio público com busca, filtro por categoria, ordenação e paginação
+- Cardápio público com fotos reais dos itens, busca, filtro por categoria, ordenação e paginação
 - Carrinho e pedido com preço e estoque validados no servidor
 - Pagamento pelo Stripe Checkout, confirmado por webhook assinado
 - Máquina de status do pedido, com histórico de quem mudou e quando
@@ -210,8 +210,10 @@ Cobertura de linhas do back end: 85% (relatório do JaCoCo em `backend/target/si
 | Cardápio | Carrinho |
 | --- | --- |
 | ![Cardápio](docs/01-loja.png) | ![Carrinho](docs/03-carrinho.png) |
-| **Pedido com histórico** | **Painel admin** |
+| **Pedido com linha do tempo** | **Painel admin** |
 | ![Pedido](docs/09-detalhe-com-historico.png) | ![Admin](docs/08-admin-pedidos.png) |
+| **Checkout simulado** | **Celular** |
+| ![Checkout simulado](docs/04-checkout-simulado.png) | ![Cardápio no celular](docs/12-loja-celular.png) |
 
 ## Escopo
 

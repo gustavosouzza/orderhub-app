@@ -1,0 +1,32 @@
+# Blueprint do Render: cria a API a partir do Dockerfile. O banco fica no Neon (veja o README).
+services:
+  - type: web
+    name: orderhub-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_PROVIDER
+        value: stripe
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false
+      # E-mails: desligados até você configurar um SMTP (veja "E-mails em produção" no README)
+      - key: MAIL_ENABLED
+        value: "false"

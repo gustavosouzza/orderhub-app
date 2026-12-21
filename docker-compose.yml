@@ -1,0 +1,61 @@
+# Sobe tudo com: docker compose up --build
+# Loja: http://localhost:5173 · API: http://localhost:8080 · Swagger: http://localhost:8080/swagger-ui.html
+# E-mails enviados pela loja (caixa de entrada de teste): http://localhost:8025
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: orderhub
+      POSTGRES_USER: orderhub
+      POSTGRES_PASSWORD: orderhub
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orderhub -d orderhub"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Servidor de e-mail de teste: recebe tudo o que a API envia e mostra numa caixa de entrada web.
+  # Nenhum e-mail sai para a internet.
+  mailpit:
+    image: axllent/mailpit:v1.35
+    ports:
+      - "8025:8025"
+
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/orderhub
+      DATABASE_USERNAME: orderhub
+      DATABASE_PASSWORD: orderhub
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      FRONTEND_URL: http://localhost:5173
+      PUBLIC_API_URL: http://localhost:8080
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+    ports:
+      - "8080:8080"
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8080
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+
+volumes:
+  pgdata:

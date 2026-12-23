@@ -30,8 +30,8 @@ export function AdminReviewsPage() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[300px_1fr]">
-      <aside className="h-fit rounded-3xl bg-zinc-950 p-6 text-white">
-        <p className="text-sm font-medium text-zinc-400">Nota média</p>
+      <aside className="h-fit rounded-3xl bg-black ring-1 ring-stone-800 p-6 text-white">
+        <p className="text-sm font-medium text-stone-500">Nota média</p>
         {summary.data ? (
           <>
             <p className="mt-1 text-5xl font-bold tracking-tight text-orange-400">
@@ -40,7 +40,7 @@ export function AdminReviewsPage() {
             <div className="mt-2">
               <Stars value={summary.data.averageRating} size="size-5" />
             </div>
-            <p className="mt-2 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-stone-400">
               {summary.data.totalReviews} {summary.data.totalReviews === 1 ? 'avaliação' : 'avaliações'}
             </p>
             <ul className="mt-6 space-y-2" aria-label="Avaliações por nota">
@@ -56,11 +56,11 @@ export function AdminReviewsPage() {
                         rating === value ? 'bg-white/10' : 'hover:bg-white/5'
                       }`}
                     >
-                      <span className="w-3 font-semibold text-zinc-300">{value}</span>
-                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-800">
+                      <span className="w-3 font-semibold text-stone-600">{value}</span>
+                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-stone-800">
                         <span className="block h-full rounded-full bg-amber-400" style={{ width: `${percent}%` }} />
                       </span>
-                      <span className="w-6 text-right text-zinc-400">{count}</span>
+                      <span className="w-6 text-right text-stone-500">{count}</span>
                     </button>
                   </li>
                 )
@@ -73,7 +73,7 @@ export function AdminReviewsPage() {
             )}
           </>
         ) : (
-          <Skeleton className="mt-2 h-12 w-24 bg-zinc-800" />
+          <Skeleton className="mt-2 h-12 w-24 bg-stone-800" />
         )}
       </aside>
 
@@ -92,14 +92,14 @@ export function AdminReviewsPage() {
           <>
             <ul className="space-y-4">
               {reviews.data.content.map((review) => (
-                <li key={review.id} className="rounded-3xl bg-white p-5 ring-1 ring-zinc-200/70">
+                <li key={review.id} className="rounded-3xl bg-stone-900 p-5 ring-1 ring-stone-800">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-zinc-900">{review.customerName}</p>
-                      <p className="text-xs text-zinc-500">{review.customerEmail}</p>
+                      <p className="font-semibold text-stone-50">{review.customerName}</p>
+                      <p className="text-xs text-stone-400">{review.customerEmail}</p>
                     </div>
-                    <div className="text-right text-xs text-zinc-500">
-                      <Link to={`/orders/${review.orderId}`} className="font-semibold text-orange-600 hover:text-orange-500">
+                    <div className="text-right text-xs text-stone-400">
+                      <Link to={`/orders/${review.orderId}`} className="font-semibold text-orange-400 hover:text-orange-500">
                         Pedido #{review.orderId}
                       </Link>
                       <p>{formatPrice(review.orderTotal)}</p>
@@ -107,13 +107,13 @@ export function AdminReviewsPage() {
                   </div>
                   <div className="mt-3 flex flex-wrap items-center gap-2">
                     <Stars value={review.rating} />
-                    <span className="text-sm font-semibold text-zinc-800">{RATING_LABEL[review.rating]}</span>
-                    <span className="text-xs text-zinc-400">· {formatDateTime(review.createdAt)}</span>
+                    <span className="text-sm font-semibold text-stone-100">{RATING_LABEL[review.rating]}</span>
+                    <span className="text-xs text-stone-500">· {formatDateTime(review.createdAt)}</span>
                   </div>
                   {review.comment ? (
-                    <p className="mt-3 text-sm text-zinc-700">“{review.comment}”</p>
+                    <p className="mt-3 text-sm text-stone-300">“{review.comment}”</p>
                   ) : (
-                    <p className="mt-3 text-sm italic text-zinc-400">Sem comentário</p>
+                    <p className="mt-3 text-sm italic text-stone-500">Sem comentário</p>
                   )}
                 </li>
               ))}

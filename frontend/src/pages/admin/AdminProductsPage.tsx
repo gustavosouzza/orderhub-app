@@ -37,7 +37,7 @@ export function AdminProductsPage() {
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="max-w-xl text-sm text-zinc-500">
+        <p className="max-w-xl text-sm text-stone-400">
           Itens desativados somem do cardápio, mas os pedidos antigos continuam intactos.
         </p>
         <Button onClick={() => setEditing('new')}>+ Novo item</Button>
@@ -63,9 +63,9 @@ export function AdminProductsPage() {
         <ErrorState message={products.error.message} onRetry={() => products.refetch()} />
       ) : (
         <>
-          <div className="overflow-x-auto rounded-3xl bg-white ring-1 ring-zinc-200/70">
+          <div className="overflow-x-auto rounded-3xl bg-stone-900 ring-1 ring-stone-800">
             <table className="w-full text-sm">
-              <thead className="border-b border-zinc-200 bg-zinc-50 text-left text-xs uppercase tracking-wide text-zinc-500">
+              <thead className="border-b border-stone-800 bg-stone-950/40 text-left text-xs uppercase tracking-wide text-stone-400">
                 <tr>
                   <th className="px-5 py-3 font-medium">Produto</th>
                   <th className="px-5 py-3 font-medium">Categoria</th>
@@ -75,9 +75,9 @@ export function AdminProductsPage() {
                   <th className="px-5 py-3 text-right font-medium">Ações</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-stone-800">
                 {products.data.content.map((product) => (
-                  <tr key={product.id} className={product.active ? '' : 'bg-zinc-50 text-zinc-400'}>
+                  <tr key={product.id} className={product.active ? '' : 'bg-stone-950/40 text-stone-500'}>
                     <td className="px-5 py-3 font-medium">
                       <span className="flex items-center gap-3">
                         <FoodArt name={product.name} category={product.category.name} imageUrl={product.imageUrl} className={`size-11 shrink-0 rounded-xl ${product.active ? '' : 'opacity-50 grayscale'}`} />
@@ -86,11 +86,11 @@ export function AdminProductsPage() {
                     </td>
                     <td className="px-5 py-3">{product.category.name}</td>
                     <td className="px-5 py-3 text-right">{formatPrice(product.price)}</td>
-                    <td className={`px-5 py-3 text-right ${product.stock <= 5 && product.active ? 'font-semibold text-amber-700' : ''}`}>
+                    <td className={`px-5 py-3 text-right ${product.stock <= 5 && product.active ? 'font-semibold text-amber-300' : ''}`}>
                       {product.stock}
                     </td>
                     <td className="px-5 py-3">
-                      <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${product.active ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20' : 'bg-zinc-100 text-zinc-500 ring-zinc-400/20'}`}>
+                      <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${product.active ? 'bg-emerald-500/10 text-emerald-300 ring-emerald-400/30' : 'bg-stone-800 text-stone-400 ring-stone-500/30'}`}>
                         <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
                         {product.active ? 'No cardápio' : 'Desativado'}
                       </span>
@@ -168,7 +168,7 @@ function ProductForm({
   }
 
   return (
-    <form onSubmit={submit} className="fade-up mb-8 rounded-3xl bg-white p-6 shadow-lg shadow-zinc-900/5 ring-1 ring-orange-200" noValidate>
+    <form onSubmit={submit} className="fade-up mb-8 rounded-3xl bg-stone-900 p-6 shadow-lg shadow-black/30 ring-1 ring-orange-500/30" noValidate>
       <h2 className="mb-5 font-semibold">{product ? `Editar ${product.name}` : 'Novo item do cardápio'}</h2>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Nome" error={errors.name}>
@@ -195,7 +195,7 @@ function ProductForm({
           </Field>
         </div>
       </div>
-      {error && Object.keys(errors).length === 0 && <p className="mt-4 text-sm text-rose-600">{error}</p>}
+      {error && Object.keys(errors).length === 0 && <p className="mt-4 text-sm text-rose-400">{error}</p>}
       <div className="mt-6 flex justify-end gap-3">
         <Button type="button" variant="ghost" onClick={onClose}>
           Cancelar

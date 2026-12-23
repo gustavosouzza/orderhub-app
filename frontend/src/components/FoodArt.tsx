@@ -1,6 +1,11 @@
 import { useState } from 'react'
 import type { ReactElement } from 'react'
 
+/**
+ * Ilustrações vetoriais dos itens do cardápio. Ficam no próprio bundle, então o catálogo
+ * funciona sem depender de imagens externas (e sem direitos de imagem de terceiros).
+ */
+
 const Bun = ({ y, top }: { y: number; top: boolean }) =>
   top ? (
     <g>
@@ -217,10 +222,10 @@ const CATEGORY_FALLBACK: Record<string, ArtKey> = {
 }
 
 const CATEGORY_BG: Record<string, string> = {
-  Lanches: 'from-orange-100 to-amber-50',
-  'Porções': 'from-yellow-100 to-amber-50',
-  Bebidas: 'from-sky-100 to-cyan-50',
-  Sobremesas: 'from-rose-100 to-pink-50',
+  Lanches: 'from-orange-500/25 to-stone-900',
+  'Porções': 'from-amber-500/25 to-stone-900',
+  Bebidas: 'from-sky-500/25 to-stone-900',
+  Sobremesas: 'from-rose-500/25 to-stone-900',
 }
 
 function pickArt(name: string, category: string): ArtKey {
@@ -245,7 +250,7 @@ export function FoodArt({
       <img
         src={imageUrl}
         alt=""
-        className={`bg-zinc-100 object-cover ${className}`}
+        className={`bg-stone-800 object-cover ${className}`}
         loading="lazy"
         onError={() => setFailed(true)}
       />
@@ -253,7 +258,7 @@ export function FoodArt({
   }
   const Art = ART[pickArt(name, category)]
   return (
-    <div className={`relative overflow-hidden bg-gradient-to-br ${CATEGORY_BG[category] ?? 'from-zinc-100 to-zinc-50'} ${className}`}>
+    <div className={`relative overflow-hidden bg-gradient-to-br ${CATEGORY_BG[category] ?? 'from-stone-800 to-stone-900'} ${className}`}>
       <svg viewBox="0 0 200 150" className="absolute inset-0 size-full" aria-hidden="true">
         <circle cx="100" cy="80" r="58" fill="#fff" opacity="0.55" />
         <Art />

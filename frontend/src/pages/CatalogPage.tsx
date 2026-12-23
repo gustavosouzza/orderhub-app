@@ -58,34 +58,40 @@ export function CatalogPage() {
 
   return (
     <div>
-      <section className="relative mb-10 overflow-hidden rounded-3xl bg-zinc-950 px-6 py-10 text-white sm:px-12 sm:py-14">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-orange-600/40 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -bottom-32 right-40 size-72 rounded-full bg-amber-400/20 blur-3xl" aria-hidden="true" />
-        <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_320px]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-orange-200 ring-1 ring-white/15">
-              <span className="size-1.5 rounded-full bg-orange-400" />
-              Delivery de demonstração
-            </span>
-            <h1 className="mt-4 max-w-xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-              Bateu a fome? <span className="text-orange-400">Peça em poucos cliques.</span>
-            </h1>
-            <p className="mt-4 max-w-lg text-base text-zinc-300">
-              Monte seu pedido, pague no checkout em modo de teste e acompanhe cada etapa até a entrega.
-            </p>
-          </div>
-          <ul className="hidden gap-3 lg:grid">
+      <section className="relative mb-12 overflow-hidden rounded-[2rem] bg-black ring-1 ring-stone-800">
+        <img
+          src="/produtos/x-bacon.jpg"
+          alt=""
+          className="absolute inset-0 size-full object-cover object-[70%_center] sm:object-center"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/80 to-stone-950/10 sm:bg-gradient-to-r sm:from-stone-950 sm:via-stone-950/75 sm:to-transparent"
+          aria-hidden="true"
+        />
+        <div className="relative flex min-h-[460px] flex-col justify-end px-6 pb-8 pt-40 sm:min-h-[440px] sm:justify-center sm:px-12 sm:py-14">
+          <span className="w-fit rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-orange-400 ring-1 ring-orange-400">
+            Hamburgueria · delivery
+          </span>
+          <h1 className="title-display mt-5 text-6xl leading-[0.92] sm:text-8xl">
+            Fome de
+            <br />
+            <span className="text-orange-400">verdade.</span>
+          </h1>
+          <p className="mt-5 max-w-md text-base text-stone-300 sm:text-lg">
+            Hambúrguer artesanal, porções e sobremesas. Peça, pague e acompanhe até chegar na sua porta.
+          </p>
+          <ul className="mt-7 hidden flex-wrap gap-2 sm:flex">
             {HIGHLIGHTS.map((item) => (
-              <li key={item.title} className="flex items-center gap-3 rounded-2xl bg-white/5 p-3.5 ring-1 ring-white/10">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-orange-300">
-                  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={item.path} />
-                  </svg>
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold">{item.title}</span>
-                  <span className="block text-xs text-zinc-400">{item.text}</span>
-                </span>
+              <li
+                key={item.title}
+                className="flex items-center gap-2 rounded-full bg-stone-950/70 px-3 py-1.5 text-xs font-medium text-stone-300 ring-1 ring-white/10 backdrop-blur"
+                title={item.text}
+              >
+                <svg viewBox="0 0 24 24" className="size-3.5 text-orange-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={item.path} />
+                </svg>
+                {item.title}
               </li>
             ))}
           </ul>
@@ -94,8 +100,8 @@ export function CatalogPage() {
 
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight">Cardápio</h2>
-          <p className="mt-1 text-sm text-zinc-500">
+          <h2 className="title-display text-4xl sm:text-5xl">Cardápio</h2>
+          <p className="mt-1 text-sm text-stone-400">
             {products.data ? `${products.data.totalElements} ${products.data.totalElements === 1 ? 'item' : 'itens'}` : 'Carregando...'}
           </p>
         </div>
@@ -113,9 +119,9 @@ export function CatalogPage() {
         </select>
       </div>
 
-      <div className="sticky top-16 z-20 -mx-4 mb-6 flex flex-col gap-3 bg-stone-50/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:flex-row lg:items-center">
+      <div className="sticky top-16 z-20 -mx-4 mb-6 flex flex-col gap-3 bg-stone-950/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:flex-row lg:items-center">
         <div className="relative lg:w-80">
-          <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-stone-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm5-2 4 4" />
           </svg>
           <input
@@ -147,7 +153,7 @@ export function CatalogPage() {
         <EmptyState icon="search" title="Nada encontrado no cardápio" description="Tente outra busca ou outra categoria." />
       ) : (
         <>
-          <div className={`grid grid-cols-1 gap-5 transition-opacity sm:grid-cols-2 lg:grid-cols-4 ${products.isPlaceholderData ? 'opacity-60' : ''}`}>
+          <div className={`grid grid-cols-1 gap-3 transition-opacity sm:gap-5 sm:grid-cols-2 lg:grid-cols-4 ${products.isPlaceholderData ? 'opacity-60' : ''}`}>
             {products.data.content.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index} />
             ))}
@@ -165,7 +171,7 @@ function CategoryChip({ active, onClick, children }: { active: boolean; onClick:
       onClick={onClick}
       aria-pressed={active}
       className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${
-        active ? 'bg-zinc-900 text-white shadow-sm' : 'bg-white text-zinc-700 ring-1 ring-inset ring-zinc-200 hover:bg-zinc-50 hover:ring-zinc-300'
+        active ? 'bg-stone-50 text-stone-950' : 'text-stone-300 ring-1 ring-inset ring-stone-700 hover:bg-stone-900 hover:ring-stone-500'
       }`}
     >
       {children}
@@ -182,48 +188,48 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
   return (
     <article
-      className="fade-up group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-200/70 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-zinc-900/5"
+      className="fade-up group flex overflow-hidden rounded-2xl bg-stone-900 ring-1 ring-stone-800 transition duration-200 hover:-translate-y-0.5 hover:ring-stone-700 hover:shadow-xl hover:shadow-black/40 sm:flex-col sm:rounded-3xl"
       style={{ animationDelay: `${index * 40}ms` }}
     >
-      <div className="relative">
+      <div className="relative w-32 shrink-0 overflow-hidden sm:w-auto">
         <FoodArt
           name={product.name}
           category={product.category.name}
           imageUrl={product.imageUrl}
-          className={`aspect-[16/9] sm:aspect-[4/3] w-full transition duration-300 group-hover:scale-[1.03] ${soldOut ? 'grayscale' : ''}`}
+          className={`h-full min-h-32 w-full transition sm:aspect-[4/3] sm:h-auto duration-300 group-hover:scale-[1.03] ${soldOut ? 'grayscale' : ''}`}
         />
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-zinc-700 shadow-sm backdrop-blur">
+        <span className="absolute left-3 top-3 hidden rounded-full bg-stone-950/80 px-2.5 py-1 text-[11px] font-semibold text-stone-200 backdrop-blur sm:inline">
           {product.category.name}
         </span>
         {(soldOut || lowStock) && (
           <span
             className={`absolute right-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm ${
-              soldOut ? 'bg-zinc-900 text-white' : 'bg-amber-400 text-amber-950'
+              soldOut ? 'bg-stone-950/80 text-stone-100' : 'bg-amber-400 text-amber-950'
             }`}
           >
             {soldOut ? 'Esgotado' : `Últimas ${product.stock}`}
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="font-semibold leading-snug text-zinc-900">{product.name}</h3>
-        <p className="mt-1 line-clamp-2 flex-1 text-sm leading-relaxed text-zinc-500">{product.description}</p>
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <p className="text-lg font-bold tracking-tight text-zinc-900">{formatPrice(product.price)}</p>
+      <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4">
+        <h3 className="font-semibold leading-snug text-stone-50">{product.name}</h3>
+        <p className="mt-1 line-clamp-2 flex-1 text-[13px] leading-snug text-stone-400 sm:text-sm sm:leading-relaxed">{product.description}</p>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 sm:mt-4 sm:gap-3">
+          <p className="font-display text-xl tracking-wide text-orange-300 sm:text-2xl">{formatPrice(product.price)}</p>
           {inCart > 0 ? (
-            <div className="flex items-center rounded-xl bg-orange-50 ring-1 ring-orange-200">
+            <div className="flex items-center rounded-xl bg-orange-500/10 ring-1 ring-orange-500/30">
               <button
-                className="flex size-9 items-center justify-center rounded-xl text-lg font-semibold text-orange-700 hover:bg-orange-100"
+                className="flex size-9 items-center justify-center rounded-xl text-lg font-semibold text-orange-300 hover:bg-orange-300/15"
                 onClick={() => (inCart === 1 ? remove(product.id) : setQuantity(product.id, inCart - 1))}
                 aria-label={`Diminuir ${product.name}`}
               >
                 −
               </button>
-              <span className="w-7 text-center text-sm font-bold text-orange-800" aria-label={`Quantidade de ${product.name}`}>
+              <span className="w-7 text-center text-sm font-bold text-orange-200" aria-label={`Quantidade de ${product.name}`}>
                 {inCart}
               </span>
               <button
-                className="flex size-9 items-center justify-center rounded-xl text-lg font-semibold text-orange-700 hover:bg-orange-100 disabled:text-orange-300"
+                className="flex size-9 items-center justify-center rounded-xl text-lg font-semibold text-orange-300 hover:bg-orange-300/15 disabled:text-orange-300"
                 onClick={() => setQuantity(product.id, inCart + 1)}
                 disabled={inCart >= product.stock}
                 aria-label={`Aumentar ${product.name}`}
@@ -238,7 +244,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
                 add(product)
                 notify(`${product.name} foi para o carrinho`)
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm shadow-orange-600/20 transition hover:bg-orange-500 active:scale-[0.97] disabled:bg-zinc-200 disabled:text-zinc-500 disabled:shadow-none"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-400 px-3 py-1.5 text-xs font-semibold sm:px-3.5 sm:py-2 sm:text-sm text-stone-950 shadow-sm shadow-orange-500/20 transition hover:bg-orange-300 active:scale-[0.97] disabled:bg-stone-800 disabled:text-stone-400 disabled:shadow-none"
             >
               <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" />

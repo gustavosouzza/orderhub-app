@@ -63,6 +63,7 @@ export interface OrderItem {
   unitPrice: number
   quantity: number
   subtotal: number
+  imageUrl: string | null
 }
 
 export interface StatusChange {
@@ -106,4 +107,13 @@ export interface DashboardSummary {
   revenue: number
   averageTicket: number
   awaitingDispatch: number
+}
+
+export interface Review {
+  id: number
+  orderId: number
+  rating: number
+  comment: string | null
+  createdAt: string
+  customerName: string
 }

@@ -8,6 +8,7 @@ import { useAuth } from '../auth/AuthContext'
 import { OrderTimeline } from '../components/OrderTimeline'
 import { OrderProgress } from '../components/OrderProgress'
 import { FoodArt } from '../components/FoodArt'
+import { OrderReviewCard } from '../components/OrderReviewCard'
 import { useToast } from '../components/Toast'
 import { Button, ErrorState, LoadingState, StatusBadge } from '../components/ui'
 
@@ -75,6 +76,11 @@ export function OrderDetailPage() {
           </Button>
         </div>
       )}
+      {data.status === 'DELIVERED' && (
+        <div className="mb-8">
+          <OrderReviewCard orderId={data.id} isOwner={isOwner} />
+        </div>
+      )}
       {actionError && (
         <div className="mb-6">
           <ErrorState message={actionError} />
@@ -98,7 +104,7 @@ export function OrderDetailPage() {
                 <tr key={item.productId}>
                   <td className="px-6 py-3 font-medium text-zinc-900">
                     <span className="flex items-center gap-3">
-                      <FoodArt name={item.productName} category="" className="size-11 shrink-0 rounded-xl" />
+                      <FoodArt name={item.productName} category="" imageUrl={item.imageUrl} className="size-11 shrink-0 rounded-xl" />
                       {item.productName}
                     </span>
                   </td>

@@ -16,12 +16,12 @@ export const STATUS_LABEL: Record<OrderStatus, string> = {
 }
 
 export const STATUS_STYLE: Record<OrderStatus, string> = {
-  PENDING_PAYMENT: 'bg-amber-50 text-amber-800 ring-amber-600/20',
-  PAID: 'bg-sky-50 text-sky-700 ring-sky-600/20',
-  SHIPPED: 'bg-violet-50 text-violet-700 ring-violet-600/20',
-  DELIVERED: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-  CANCELLED: 'bg-zinc-100 text-zinc-600 ring-zinc-500/20',
-  EXPIRED: 'bg-rose-50 text-rose-700 ring-rose-600/20',
+  PENDING_PAYMENT: 'bg-amber-400/10 text-amber-300 ring-amber-400/30',
+  PAID: 'bg-sky-400/10 text-sky-300 ring-sky-400/30',
+  SHIPPED: 'bg-violet-400/10 text-violet-300 ring-violet-400/30',
+  DELIVERED: 'bg-emerald-400/10 text-emerald-300 ring-emerald-400/30',
+  CANCELLED: 'bg-stone-400/10 text-stone-300 ring-stone-400/30',
+  EXPIRED: 'bg-rose-400/10 text-rose-300 ring-rose-400/30',
 }
 
 export function describeActor(changedBy: string) {

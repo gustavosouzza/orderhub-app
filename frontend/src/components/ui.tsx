@@ -5,10 +5,10 @@ import type { OrderStatus } from '../lib/types'
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost'
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-orange-600 text-white shadow-sm shadow-orange-600/20 hover:bg-orange-500 active:bg-orange-700 focus-visible:outline-orange-600 disabled:bg-orange-300 disabled:shadow-none',
-  secondary: 'bg-white text-zinc-800 ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 disabled:text-zinc-400',
-  danger: 'bg-white text-rose-700 ring-1 ring-inset ring-rose-200 hover:bg-rose-50 disabled:text-rose-300',
-  ghost: 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900',
+  primary: 'bg-orange-400 text-stone-950 shadow-sm shadow-orange-500/20 hover:bg-orange-300 active:bg-orange-500 focus-visible:outline-orange-400 disabled:bg-orange-400/40 disabled:text-stone-900/70 disabled:shadow-none',
+  secondary: 'bg-stone-900 text-stone-100 ring-1 ring-inset ring-stone-700 hover:bg-stone-800 disabled:text-stone-500',
+  danger: 'bg-stone-900 text-rose-300 ring-1 ring-inset ring-rose-500/30 hover:bg-rose-500/10 disabled:text-rose-300/50',
+  ghost: 'text-stone-400 hover:bg-stone-800 hover:text-stone-50',
 }
 
 export function Button({
@@ -41,10 +41,10 @@ export function Spinner({ className = 'size-6' }: { className?: string }) {
 
 export function LoadingState({ label = 'Carregando...' }: { label?: string }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-20 text-zinc-500" role="status">
+    <div className="flex flex-col items-center justify-center gap-3 py-20 text-stone-400" role="status">
       <Spinner />
       <p className="text-sm">{label}</p>
-      <p className="max-w-sm text-center text-xs text-zinc-400">
+      <p className="max-w-sm text-center text-xs text-stone-500">
         No plano gratuito, a primeira requisição depois de um tempo parado pode levar até 1 minuto.
       </p>
     </div>
@@ -52,14 +52,14 @@ export function LoadingState({ label = 'Carregando...' }: { label?: string }) {
 }
 
 export function Skeleton({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse rounded-lg bg-zinc-200/70 ${className}`} />
+  return <div className={`animate-pulse rounded-lg bg-stone-800 ${className}`} />
 }
 
 export function ProductGridSkeleton() {
   return (
     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-label="Carregando o cardápio" role="status">
       {Array.from({ length: 8 }, (_, i) => (
-        <div key={i} className="overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-200/70">
+        <div key={i} className="overflow-hidden rounded-2xl bg-stone-900 ring-1 ring-stone-800">
           <Skeleton className="aspect-[4/3] rounded-none" />
           <div className="space-y-3 p-4">
             <Skeleton className="h-3 w-16" />
@@ -78,8 +78,8 @@ export function ProductGridSkeleton() {
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center" role="alert">
-      <p className="text-sm font-medium text-rose-800">{message}</p>
+    <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6 text-center" role="alert">
+      <p className="text-sm font-medium text-rose-200">{message}</p>
       {onRetry && (
         <Button variant="secondary" className="mt-4" onClick={onRetry}>
           Tentar de novo
@@ -96,14 +96,14 @@ export function EmptyState({ title, description, action, icon = 'bag' }: { title
     search: 'M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm5-2 4 4',
   }
   return (
-    <div className="rounded-3xl border border-dashed border-zinc-300 bg-white px-6 py-16 text-center">
-      <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-600">
+    <div className="rounded-3xl border border-dashed border-stone-700 bg-stone-900 px-6 py-16 text-center">
+      <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-400">
         <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d={paths[icon]} />
         </svg>
       </div>
-      <h3 className="text-base font-semibold text-zinc-900">{title}</h3>
-      <p className="mt-1 text-sm text-zinc-500">{description}</p>
+      <h3 className="text-base font-semibold text-stone-50">{title}</h3>
+      <p className="mt-1 text-sm text-stone-400">{description}</p>
       {action && <div className="mt-6">{action}</div>}
     </div>
   )
@@ -124,8 +124,8 @@ export function PageHeader({ title, description, action }: { title: string; desc
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">{title}</h1>
-        {description && <p className="mt-1 text-sm text-zinc-500">{description}</p>}
+        <h1 className="title-display text-4xl text-stone-50 sm:text-5xl">{title}</h1>
+        {description && <p className="mt-1 text-sm text-stone-400">{description}</p>}
       </div>
       {action}
     </div>
@@ -139,7 +139,7 @@ export function Pagination({ page, totalPages, onChange }: { page: number; total
       <Button variant="secondary" disabled={page === 0} onClick={() => onChange(page - 1)}>
         Anterior
       </Button>
-      <span className="text-sm text-zinc-600">
+      <span className="text-sm text-stone-400">
         Página {page + 1} de {totalPages}
       </span>
       <Button variant="secondary" disabled={page + 1 >= totalPages} onClick={() => onChange(page + 1)}>
@@ -160,12 +160,12 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-zinc-700">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-stone-300">{label}</span>
       {children}
-      {error && <span className="mt-1 block text-xs text-rose-600">{error}</span>}
+      {error && <span className="mt-1 block text-xs text-rose-400">{error}</span>}
     </label>
   )
 }
 
 export const inputClass =
-  'block w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-xs ring-1 ring-inset ring-zinc-300 placeholder:text-zinc-400 focus:ring-2 focus:ring-inset focus:ring-orange-500 outline-none transition'
+  'block w-full rounded-xl border-0 bg-stone-900 px-3.5 py-2.5 text-sm text-stone-50 shadow-xs ring-1 ring-inset ring-stone-700 placeholder:text-stone-500 focus:ring-2 focus:ring-inset focus:ring-orange-500 outline-none transition'

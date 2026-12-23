@@ -7,6 +7,8 @@ export interface CartItem {
   price: number
   stock: number
   category: string
+  /** Foto do item; carrinhos salvos antes desta versão não têm. */
+  imageUrl?: string | null
   quantity: number
 }
 
@@ -45,7 +47,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (existing) {
         return current.map((item) =>
           item.productId === product.id
-            ? { ...item, quantity: Math.min(item.quantity + quantity, product.stock), stock: product.stock }
+            ? { ...item, quantity: Math.min(item.quantity + quantity, product.stock), stock: product.stock, imageUrl: product.imageUrl }
             : item,
         )
       }
@@ -57,6 +59,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           price: product.price,
           stock: product.stock,
           category: product.category.name,
+          imageUrl: product.imageUrl,
           quantity: Math.min(quantity, product.stock),
         },
       ]

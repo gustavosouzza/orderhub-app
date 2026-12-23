@@ -98,6 +98,51 @@ class ReviewIntegrationTest extends IntegrationTest {
         mvc.perform(json(post(reviewUrl(orderId)), "{\"rating\":5}")).andExpect(status().isUnauthorized());
     }
 
+    @Test
+    void adminVeAvaliacoesEMedia() throws Exception {
+        review(deliveredOrder(), 5, "Perfeito");
+        review(deliveredOrder(), 4, null);
+        review(deliveredOrder(), 2, "Demorou");
+        String admin = adminToken();
+
+        mvc.perform(auth(get("/api/v1/admin/reviews/summary"), admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalReviews").value(3))
+                .andExpect(jsonPath("$.averageRating").value(3.7))
+                .andExpect(jsonPath("$.countByRating.5").value(1))
+                .andExpect(jsonPath("$.countByRating.3").value(0))
+                .andExpect(jsonPath("$.countByRating.2").value(1));
+
+        mvc.perform(auth(get("/api/v1/admin/reviews"), admin))
+                .andExpect(jsonPath("$.totalElements").value(3))
+                .andExpect(jsonPath("$.content[0].comment").value("Demorou"))
+                .andExpect(jsonPath("$.content[0].customerEmail").value("cliente@test.dev"))
+                .andExpect(jsonPath("$.content[0].orderTotal").value(32.90));
+
+        mvc.perform(auth(get("/api/v1/admin/reviews").param("rating", "5"), admin))
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].comment").value("Perfeito"));
+    }
+
+    @Test
+    void resumoSemAvaliacoesTemMediaZero() throws Exception {
+        mvc.perform(auth(get("/api/v1/admin/reviews/summary"), adminToken()))
+                .andExpect(jsonPath("$.totalReviews").value(0))
+                .andExpect(jsonPath("$.averageRating").value(0));
+    }
+
+    @Test
+    void clienteNaoAcessaAvaliacoesDoPainel() throws Exception {
+        mvc.perform(auth(get("/api/v1/admin/reviews"), customer)).andExpect(status().isForbidden());
+        mvc.perform(auth(get("/api/v1/admin/reviews/summary"), customer)).andExpect(status().isForbidden());
+    }
+
+    private void review(long orderId, int rating, String comment) throws Exception {
+        String body = comment == null ? "{\"rating\":%d}".formatted(rating)
+                : "{\"rating\":%d,\"comment\":\"%s\"}".formatted(rating, comment);
+        mvc.perform(auth(json(post(reviewUrl(orderId)), body), customer)).andExpect(status().isCreated());
+    }
+
     private static String reviewUrl(long orderId) {
         return "/api/v1/orders/" + orderId + "/review";
     }

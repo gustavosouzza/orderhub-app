@@ -3,19 +3,19 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { ApiError } from '../lib/api'
 import { Button, Field, inputClass } from '../components/ui'
-import { FoodArt } from '../components/FoodArt'
 
 function AuthCard({ title, subtitle, children }: { title: string; subtitle: ReactNode; children: ReactNode }) {
   return (
-    <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl shadow-zinc-900/5 ring-1 ring-zinc-200/70 lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-zinc-950 p-10 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="pointer-events-none absolute -left-20 -top-20 size-72 rounded-full bg-orange-600/40 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -bottom-24 -right-16 size-72 rounded-full bg-amber-400/20 blur-3xl" aria-hidden="true" />
-        <p className="relative text-sm font-semibold text-orange-300">OrderHub</p>
+    <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl bg-stone-900 shadow-xl shadow-black/30 ring-1 ring-stone-800 lg:grid-cols-2">
+      <div className="relative hidden min-h-[560px] overflow-hidden bg-black p-10 text-white lg:flex lg:flex-col lg:justify-between">
+        <img src="/produtos/x-burger.jpg" alt="" className="absolute inset-0 size-full object-cover" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/85 to-stone-950/20" aria-hidden="true" />
+        <p className="relative font-display text-xl uppercase tracking-wide">
+          Order<span className="text-orange-400">Hub</span>
+        </p>
         <div className="relative">
-          <FoodArt name="X-Burger" category="Lanches" className="mb-8 aspect-[4/3] w-64 rounded-3xl" />
-          <h2 className="text-3xl font-extrabold leading-tight tracking-tight">Do pedido à entrega, sem perder nenhuma etapa.</h2>
-          <ul className="mt-6 space-y-3 text-sm text-zinc-300">
+          <h2 className="title-display text-5xl leading-[0.95]">Do pedido à entrega, sem perder nenhuma etapa.</h2>
+          <ul className="mt-6 space-y-3 text-sm text-stone-300">
             {['Login com JWT e perfis de cliente e admin', 'Pagamento pelo Stripe em modo de teste', 'Histórico de status de cada pedido'].map((item) => (
               <li key={item} className="flex items-center gap-2.5">
                 <span className="flex size-5 items-center justify-center rounded-full bg-orange-500/20 text-orange-300">
@@ -28,11 +28,11 @@ function AuthCard({ title, subtitle, children }: { title: string; subtitle: Reac
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-zinc-500">Projeto de demonstração. Nenhum valor é cobrado.</p>
+        <p className="relative mt-8 text-xs text-stone-400">Projeto de demonstração. Nenhum valor é cobrado.</p>
       </div>
       <div className="p-8 sm:p-12">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
-        <p className="mt-2 text-sm text-zinc-500">{subtitle}</p>
+        <h1 className="title-display text-4xl sm:text-5xl">{title}</h1>
+        <p className="mt-2 text-sm text-stone-400">{subtitle}</p>
         <div className="mt-8">{children}</div>
       </div>
     </div>
@@ -79,7 +79,7 @@ export function LoginPage() {
       subtitle={
         <>
           Não tem conta?{' '}
-          <Link to="/register" className="font-semibold text-orange-600 hover:text-orange-500">
+          <Link to="/register" className="font-semibold text-orange-400 hover:text-orange-500">
             Cadastre-se
           </Link>
         </>
@@ -93,7 +93,7 @@ export function LoginPage() {
           <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
         </Field>
         {error && (
-          <p className="rounded-xl bg-rose-50 px-3 py-2.5 text-sm text-rose-700" role="alert">
+          <p className="rounded-xl bg-rose-500/10 px-3 py-2.5 text-sm text-rose-300" role="alert">
             {error}
           </p>
         )}
@@ -101,9 +101,9 @@ export function LoginPage() {
           Entrar
         </Button>
       </form>
-      <div className="mt-6 rounded-2xl border border-dashed border-zinc-300 p-4 text-sm">
-        <p className="font-medium text-zinc-700">Contas de demonstração</p>
-        <p className="mt-0.5 text-xs text-zinc-500">Clique para preencher o e-mail e a senha.</p>
+      <div className="mt-6 rounded-2xl border border-dashed border-stone-700 p-4 text-sm">
+        <p className="font-medium text-stone-300">Contas de demonstração</p>
+        <p className="mt-0.5 text-xs text-stone-400">Clique para preencher o e-mail e a senha.</p>
         <div className="mt-3 flex gap-2">
           <Button variant="secondary" className="flex-1" onClick={() => fillDemo('cliente')}>
             Cliente
@@ -154,7 +154,7 @@ export function RegisterPage() {
       subtitle={
         <>
           Já tem conta?{' '}
-          <Link to="/login" className="font-semibold text-orange-600 hover:text-orange-500">
+          <Link to="/login" className="font-semibold text-orange-400 hover:text-orange-500">
             Entrar
           </Link>
         </>
@@ -171,7 +171,7 @@ export function RegisterPage() {
           <input type="password" required value={form.password} onChange={set('password')} className={inputClass} autoComplete="new-password" />
         </Field>
         {error && Object.keys(errors).length === 0 && (
-          <p className="rounded-xl bg-rose-50 px-3 py-2.5 text-sm text-rose-700" role="alert">
+          <p className="rounded-xl bg-rose-500/10 px-3 py-2.5 text-sm text-rose-300" role="alert">
             {error}
           </p>
         )}

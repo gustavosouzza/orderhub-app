@@ -29,3 +29,12 @@ export function describeActor(changedBy: string) {
   if (changedBy.startsWith('gateway:')) return `gateway (${changedBy.slice(8)})`
   return changedBy
 }
+
+/** Rótulo de cada nota da avaliação do pedido. */
+export const RATING_LABEL: Record<number, string> = {
+  1: 'Péssimo',
+  2: 'Ruim',
+  3: 'Regular',
+  4: 'Bom',
+  5: 'Excelente',
+}

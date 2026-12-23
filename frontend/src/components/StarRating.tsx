@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { RATING_LABEL } from '../../../../orderhub-avaliacao/avaliacao/etapas/05-estrelas/frontend/src/lib/format.ts'
+import { RATING_LABEL } from '../lib/format'
 
 const STAR_PATH =
   'M12 2.8l2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.13l-5.62 2.97 1.07-6.27L2.9 9.4l6.3-.9L12 2.8Z'

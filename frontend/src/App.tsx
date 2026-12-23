@@ -9,6 +9,7 @@ import { OrderDetailPage } from './pages/OrderDetailPage'
 import { CheckoutCancelPage, CheckoutSuccessPage, NotFoundPage } from './pages/CheckoutResultPage'
 import { AdminOrdersPage } from './pages/admin/AdminOrdersPage'
 import { AdminProductsPage } from './pages/admin/AdminProductsPage'
+import { AdminReviewsPage } from './pages/admin/AdminReviewsPage'
 import { AdminLayout } from './pages/admin/AdminLayout'
 
 export function App() {
@@ -30,6 +31,7 @@ export function App() {
             <Route index element={<Navigate to="orders" replace />} />
             <Route path="orders" element={<AdminOrdersPage />} />
             <Route path="products" element={<AdminProductsPage />} />
+            <Route path="reviews" element={<AdminReviewsPage />} />
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

@@ -117,3 +117,21 @@ export interface Review {
   createdAt: string
   customerName: string
 }
+
+export interface AdminReview {
+  id: number
+  orderId: number
+  orderTotal: number
+  rating: number
+  comment: string | null
+  createdAt: string
+  customerName: string
+  customerEmail: string
+}
+
+export interface ReviewSummary {
+  totalReviews: number
+  averageRating: number
+  /** Quantidade de avaliações por nota, de 5 a 1. */
+  countByRating: Record<string, number>
+}

@@ -18,6 +18,9 @@ export function AdminLayout() {
           <NavLink to="/admin/products" className={tabClass}>
             Cardápio
           </NavLink>
+          <NavLink to="/admin/reviews" className={tabClass}>
+            Avaliações
+          </NavLink>
         </nav>
       </div>
       <Outlet />

@@ -34,11 +34,11 @@ public final class OrderDtos {
     }
 
     public record ItemResponse(Long productId, String productName, BigDecimal unitPrice, int quantity,
-                               BigDecimal subtotal) {
+                               BigDecimal subtotal, String imageUrl) {
 
         static ItemResponse from(OrderItem item) {
             return new ItemResponse(item.getProduct().getId(), item.getProductName(), item.getUnitPrice(),
-                    item.getQuantity(), item.subtotal());
+                    item.getQuantity(), item.subtotal(), item.getProduct().getImageUrl());
         }
     }
 

@@ -47,13 +47,13 @@ export function OrderDetailPage() {
 
   return (
     <div>
-      <Link to={isOwner ? '/orders' : '/admin/orders'} className="text-sm font-medium text-zinc-500 hover:text-zinc-900">
+      <Link to={isOwner ? '/orders' : '/admin/orders'} className="text-sm font-medium text-stone-400 hover:text-stone-50">
         ← Voltar
       </Link>
       <div className="mt-4 mb-6 flex flex-wrap items-center gap-4">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Pedido #{data.id}</h1>
+        <h1 className="title-display text-4xl sm:text-5xl">Pedido #{data.id}</h1>
         <StatusBadge status={data.status} />
-        <p className="text-sm text-zinc-500">Criado em {formatDateTime(data.createdAt)}</p>
+        <p className="text-sm text-stone-400">Criado em {formatDateTime(data.createdAt)}</p>
       </div>
 
       <div className="mb-8">
@@ -61,10 +61,10 @@ export function OrderDetailPage() {
       </div>
 
       {pending && isOwner && (
-        <div className="mb-8 flex flex-wrap items-center gap-4 rounded-3xl bg-amber-50 p-5 ring-1 ring-amber-200">
+        <div className="mb-8 flex flex-wrap items-center gap-4 rounded-3xl bg-amber-500/10 p-5 ring-1 ring-amber-500/30">
           <div className="flex-1">
-            <p className="font-semibold text-amber-900">Aguardando pagamento</p>
-            <p className="text-sm text-amber-800">
+            <p className="font-semibold text-amber-100">Aguardando pagamento</p>
+            <p className="text-sm text-amber-200">
               O estoque fica reservado até {formatDateTime(data.expiresAt)}. Depois disso o pedido expira.
             </p>
           </div>
@@ -88,10 +88,10 @@ export function OrderDetailPage() {
       )}
 
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
-        <section className="overflow-x-auto rounded-3xl bg-white ring-1 ring-zinc-200/70">
-          <h2 className="border-b border-zinc-200 px-6 py-4 font-semibold">Itens</h2>
+        <section className="overflow-x-auto rounded-3xl bg-stone-900 ring-1 ring-stone-800">
+          <h2 className="border-b border-stone-800 px-6 py-4 font-semibold">Itens</h2>
           <table className="w-full min-w-[520px] text-sm">
-            <thead className="bg-zinc-50 text-left text-xs uppercase tracking-wide text-zinc-500">
+            <thead className="bg-stone-950/40 text-left text-xs uppercase tracking-wide text-stone-400">
               <tr>
                 <th className="px-6 py-3 font-medium">Produto</th>
                 <th className="px-6 py-3 font-medium">Preço</th>
@@ -99,23 +99,23 @@ export function OrderDetailPage() {
                 <th className="px-6 py-3 text-right font-medium">Subtotal</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-100">
+            <tbody className="divide-y divide-stone-800">
               {data.items.map((item) => (
                 <tr key={item.productId}>
-                  <td className="px-6 py-3 font-medium text-zinc-900">
+                  <td className="px-6 py-3 font-medium text-stone-50">
                     <span className="flex items-center gap-3">
                       <FoodArt name={item.productName} category="" imageUrl={item.imageUrl} className="size-11 shrink-0 rounded-xl" />
                       {item.productName}
                     </span>
                   </td>
-                  <td className="px-6 py-3 text-zinc-600">{formatPrice(item.unitPrice)}</td>
-                  <td className="px-6 py-3 text-zinc-600">{item.quantity}</td>
+                  <td className="px-6 py-3 text-stone-400">{formatPrice(item.unitPrice)}</td>
+                  <td className="px-6 py-3 text-stone-400">{item.quantity}</td>
                   <td className="px-6 py-3 text-right font-medium">{formatPrice(item.subtotal)}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t border-zinc-200">
+              <tr className="border-t border-stone-800">
                 <td colSpan={3} className="px-6 py-4 font-semibold">
                   Total
                 </td>
@@ -124,7 +124,7 @@ export function OrderDetailPage() {
             </tfoot>
           </table>
         </section>
-        <aside className="h-fit rounded-3xl bg-white p-6 ring-1 ring-zinc-200/70">
+        <aside className="h-fit rounded-3xl bg-stone-900 p-6 ring-1 ring-stone-800">
           <h2 className="mb-5 font-semibold">Histórico</h2>
           <OrderTimeline history={data.history} />
         </aside>

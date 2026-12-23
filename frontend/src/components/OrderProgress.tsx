@@ -12,9 +12,9 @@ const STEPS: { status: OrderStatus; label: string; path: string }[] = [
 export function OrderProgress({ status, history }: { status: OrderStatus; history: StatusChange[] }) {
   if (status === 'CANCELLED' || status === 'EXPIRED') {
     return (
-      <div className="rounded-3xl bg-white p-5 ring-1 ring-zinc-200/70">
-        <p className="font-semibold text-zinc-900">{status === 'CANCELLED' ? 'Pedido cancelado' : 'Pedido expirado'}</p>
-        <p className="mt-1 text-sm text-zinc-500">
+      <div className="rounded-3xl bg-stone-900 p-5 ring-1 ring-stone-800">
+        <p className="font-semibold text-stone-50">{status === 'CANCELLED' ? 'Pedido cancelado' : 'Pedido expirado'}</p>
+        <p className="mt-1 text-sm text-stone-400">
           {status === 'CANCELLED'
             ? 'O pedido foi cancelado antes do pagamento e os itens voltaram ao estoque.'
             : 'O prazo de pagamento acabou e os itens voltaram ao estoque.'}
@@ -27,7 +27,7 @@ export function OrderProgress({ status, history }: { status: OrderStatus; histor
   const when = (target: OrderStatus) => history.find((change) => change.to === target)?.changedAt
 
   return (
-    <ol className="grid grid-cols-4 rounded-3xl bg-white p-5 ring-1 ring-zinc-200/70 sm:p-6" aria-label="Progresso do pedido">
+    <ol className="grid grid-cols-4 rounded-3xl bg-stone-900 p-5 ring-1 ring-stone-800 sm:p-6" aria-label="Progresso do pedido">
       {STEPS.map((step, index) => {
         const done = index <= current
         const active = index === current
@@ -36,21 +36,21 @@ export function OrderProgress({ status, history }: { status: OrderStatus; histor
           <li key={step.status} className="relative flex flex-col items-center text-center" aria-current={active ? 'step' : undefined}>
             {index > 0 && (
               <span
-                className={`absolute right-1/2 top-5 h-0.5 w-full -translate-y-1/2 ${index <= current ? 'bg-orange-500' : 'bg-zinc-200'}`}
+                className={`absolute right-1/2 top-5 h-0.5 w-full -translate-y-1/2 ${index <= current ? 'bg-orange-500' : 'bg-stone-800'}`}
                 aria-hidden="true"
               />
             )}
             <span
               className={`relative flex size-10 items-center justify-center rounded-full transition ${
-                done ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30' : 'bg-zinc-100 text-zinc-400'
-              } ${active ? 'ring-4 ring-orange-100' : ''}`}
+                done ? 'bg-orange-400 text-stone-950 shadow-md shadow-orange-500/20' : 'bg-stone-800 text-stone-500'
+              } ${active ? 'ring-4 ring-orange-500/20' : ''}`}
             >
               <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={step.path} />
               </svg>
             </span>
-            <span className={`mt-3 text-xs font-semibold sm:text-sm ${done ? 'text-zinc-900' : 'text-zinc-400'}`}>{step.label}</span>
-            <span className="mt-0.5 hidden text-xs text-zinc-500 sm:block">{date ? formatDateTime(date) : '—'}</span>
+            <span className={`mt-3 text-xs font-semibold sm:text-sm ${done ? 'text-stone-50' : 'text-stone-500'}`}>{step.label}</span>
+            <span className="mt-0.5 hidden text-xs text-stone-400 sm:block">{date ? formatDateTime(date) : '—'}</span>
           </li>
         )
       })}

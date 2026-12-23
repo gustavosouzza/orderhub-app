@@ -27,32 +27,32 @@ export function OrdersPage() {
           title="Você ainda não fez pedidos"
           description="Quando fizer, eles aparecem aqui."
           action={
-            <Link to="/" className="font-semibold text-orange-600">
+            <Link to="/" className="font-semibold text-orange-400">
               Ir para a loja →
             </Link>
           }
         />
       ) : (
         <>
-          <ul className="divide-y divide-zinc-100 overflow-hidden rounded-3xl bg-white ring-1 ring-zinc-200/70">
+          <ul className="divide-y divide-stone-800 overflow-hidden rounded-3xl bg-stone-900 ring-1 ring-stone-800">
             {orders.data.content.map((order) => (
               <li key={order.id}>
-                <Link to={`/orders/${order.id}`} className="flex flex-wrap items-center gap-4 p-5 transition hover:bg-zinc-50">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-orange-600">
+                <Link to={`/orders/${order.id}`} className="flex flex-wrap items-center gap-4 p-5 transition hover:bg-stone-800/60">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-400">
                     <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21V3Zm3 5h4m-4 4h4" />
                     </svg>
                   </span>
                   <div className="min-w-32">
-                    <p className="font-semibold text-zinc-900">Pedido #{order.id}</p>
-                    <p className="text-sm text-zinc-500">{formatDateTime(order.createdAt)}</p>
+                    <p className="font-semibold text-stone-50">Pedido #{order.id}</p>
+                    <p className="text-sm text-stone-400">{formatDateTime(order.createdAt)}</p>
                   </div>
                   <StatusBadge status={order.status} />
-                  <p className="text-sm text-zinc-500">
+                  <p className="text-sm text-stone-400">
                     {order.itemCount} {order.itemCount === 1 ? 'item' : 'itens'}
                   </p>
                   <p className="ml-auto font-semibold">{formatPrice(order.total)}</p>
-                  <span className="text-zinc-400" aria-hidden="true">
+                  <span className="text-stone-500" aria-hidden="true">
                     →
                   </span>
                 </Link>

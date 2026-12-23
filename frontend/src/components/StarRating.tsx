@@ -11,7 +11,7 @@ function Star({ fill, className }: { fill: number; className: string }) {
       <defs>
         <linearGradient id={id}>
           <stop offset={`${fill * 100}%`} stopColor="#f59e0b" />
-          <stop offset={`${fill * 100}%`} stopColor="#e4e4e7" />
+          <stop offset={`${fill * 100}%`} stopColor="#44403c" />
         </linearGradient>
       </defs>
       <path d={STAR_PATH} fill={`url(#${id})`} strokeLinejoin="round" />
@@ -69,7 +69,7 @@ export function StarInput({
           </label>
         ))}
       </fieldset>
-      <span className="min-w-20 text-sm font-medium text-zinc-600" aria-live="polite">
+      <span className="min-w-20 text-sm font-medium text-stone-400" aria-live="polite">
         {shown ? RATING_LABEL[shown] : 'Toque nas estrelas'}
       </span>
     </div>

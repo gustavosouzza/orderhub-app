@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router'
 import { api } from '../lib/api'
+import { usePageTitle } from '../lib/usePageTitle'
 import { formatPrice } from '../lib/format'
 import type { Category, Page, Product } from '../lib/types'
 import { useCart } from '../cart/CartContext'
 import { FoodArt } from '../components/FoodArt'
+import { Icon, type IconName } from '../components/Icon'
+import { QuantityStepper } from '../components/QuantityStepper'
 import { useToast } from '../components/Toast'
-import { EmptyState, ErrorState, Pagination, ProductGridSkeleton, inputClass } from '../components/ui'
+import { Button, EmptyState, ErrorState, Pagination, ProductGridSkeleton, inputClass } from '../components/ui'
 
 const SORTS = [
   { value: 'name,asc', label: 'Nome (A-Z)' },
@@ -15,13 +18,14 @@ const SORTS = [
   { value: 'price,desc', label: 'Maior preço' },
 ]
 
-const HIGHLIGHTS = [
-  { title: 'Pagamento via Stripe', text: 'Checkout em modo de teste', path: 'M3 7h18v10H3zM3 11h18' },
-  { title: 'Pedido acompanhado', text: 'Do pagamento até a entrega', path: 'M4 12h4l3-7 4 14 3-7h2' },
-  { title: 'Estoque garantido', text: 'Conferido no servidor a cada pedido', path: 'M5 12l4 4 10-10' },
+const HIGHLIGHTS: { text: string; icon: IconName }[] = [
+  { text: 'Entrega grátis', icon: 'truck' },
+  { text: 'Pagamento seguro', icon: 'card' },
+  { text: 'Acompanhe cada etapa', icon: 'receipt' },
 ]
 
 export function CatalogPage() {
+  usePageTitle('Cardápio')
   const [params, setParams] = useSearchParams()
   const category = params.get('category') ?? ''
   const sort = params.get('sort') ?? 'name,asc'
@@ -58,50 +62,37 @@ export function CatalogPage() {
 
   return (
     <div>
-      <section className="relative mb-12 overflow-hidden rounded-[2rem] bg-black ring-1 ring-stone-800">
-        <img
-          src="/produtos/x-bacon.jpg"
-          alt=""
-          className="absolute inset-0 size-full object-cover object-[70%_center] sm:object-center"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/80 to-stone-950/10 sm:bg-gradient-to-r sm:from-stone-950 sm:via-stone-950/75 sm:to-transparent"
-          aria-hidden="true"
-        />
-        <div className="relative flex min-h-[460px] flex-col justify-end px-6 pb-8 pt-40 sm:min-h-[440px] sm:justify-center sm:px-12 sm:py-14">
-          <span className="w-fit rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-orange-400 ring-1 ring-orange-400">
-            Hamburgueria · delivery
-          </span>
-          <h1 className="title-display mt-5 text-6xl leading-[0.92] sm:text-8xl">
-            Fome de
-            <br />
-            <span className="text-orange-400">verdade.</span>
+      <section className="mb-8 grid overflow-hidden rounded-card bg-brand text-white sm:mb-12 md:grid-cols-2">
+        <div className="flex flex-col items-start justify-center p-6 sm:p-10 lg:p-14">
+          <h1 className="title-display text-4xl leading-none sm:text-6xl lg:text-7xl">
+            Fome de <span className="text-mustard">verdade.</span>
           </h1>
-          <p className="mt-5 max-w-md text-base text-stone-300 sm:text-lg">
+          <p className="mt-3 max-w-md text-base sm:mt-5 sm:text-lg">
             Hambúrguer artesanal, porções e sobremesas. Peça, pague e acompanhe até chegar na sua porta.
           </p>
-          <ul className="mt-7 hidden flex-wrap gap-2 sm:flex">
+          <a
+            href="#cardapio"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-control bg-mustard px-5 text-sm font-bold text-ink transition hover:bg-mustard-soft focus-visible:outline-white sm:mt-7 sm:min-h-12 sm:text-base"
+          >
+            Ver cardápio
+            <Icon name="arrowRight" className="size-4" strokeWidth={2.5} />
+          </a>
+          <ul className="mt-7 hidden flex-wrap gap-x-5 gap-y-2 text-sm font-medium sm:flex">
             {HIGHLIGHTS.map((item) => (
-              <li
-                key={item.title}
-                className="flex items-center gap-2 rounded-full bg-stone-950/70 px-3 py-1.5 text-xs font-medium text-stone-300 ring-1 ring-white/10 backdrop-blur"
-                title={item.text}
-              >
-                <svg viewBox="0 0 24 24" className="size-3.5 text-orange-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d={item.path} />
-                </svg>
-                {item.title}
+              <li key={item.text} className="flex items-center gap-2">
+                <Icon name={item.icon} className="size-4 text-mustard" strokeWidth={2} />
+                {item.text}
               </li>
             ))}
           </ul>
         </div>
+        <img src="/produtos/veggie-burger.jpg" alt="" className="h-40 w-full object-cover sm:h-64 md:h-full" />
       </section>
 
-      <div className="mb-6 flex items-end justify-between gap-4">
+      <div id="cardapio" className="mb-3 flex scroll-mt-20 items-end justify-between gap-4">
         <div>
-          <h2 className="title-display text-4xl sm:text-5xl">Cardápio</h2>
-          <p className="mt-1 text-sm text-stone-400">
+          <h2 className="title-display text-3xl sm:text-4xl">Cardápio</h2>
+          <p className="mt-1 text-sm text-muted">
             {products.data ? `${products.data.totalElements} ${products.data.totalElements === 1 ? 'item' : 'itens'}` : 'Carregando...'}
           </p>
         </div>
@@ -119,11 +110,9 @@ export function CatalogPage() {
         </select>
       </div>
 
-      <div className="sticky top-16 z-20 -mx-4 mb-6 flex flex-col gap-3 bg-stone-950/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:flex-row lg:items-center">
+      <div className="sticky top-16 z-20 -mx-4 mb-6 flex flex-col gap-3 bg-canvas/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:flex-row lg:items-center">
         <div className="relative lg:w-80">
-          <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-stone-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm5-2 4 4" />
-          </svg>
+          <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" strokeWidth={2} />
           <input
             type="search"
             placeholder="Buscar no cardápio..."
@@ -170,8 +159,8 @@ function CategoryChip({ active, onClick, children }: { active: boolean; onClick:
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${
-        active ? 'bg-stone-50 text-stone-950' : 'text-stone-300 ring-1 ring-inset ring-stone-700 hover:bg-stone-900 hover:ring-stone-500'
+      className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold transition ${
+        active ? 'bg-ink text-white' : 'bg-surface text-ink ring-1 ring-inset ring-line-strong hover:bg-sunken'
       }`}
     >
       {children}
@@ -188,7 +177,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
   return (
     <article
-      className="fade-up group flex overflow-hidden rounded-2xl bg-stone-900 ring-1 ring-stone-800 transition duration-200 hover:-translate-y-0.5 hover:ring-stone-700 hover:shadow-xl hover:shadow-black/40 sm:flex-col sm:rounded-3xl"
+      className="card fade-up group flex overflow-hidden transition duration-200 hover:-translate-y-0.5 sm:flex-col"
       style={{ animationDelay: `${index * 40}ms` }}
     >
       <div className="relative w-32 shrink-0 overflow-hidden sm:w-auto">
@@ -198,13 +187,13 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           imageUrl={product.imageUrl}
           className={`h-full min-h-32 w-full transition sm:aspect-[4/3] sm:h-auto duration-300 group-hover:scale-[1.03] ${soldOut ? 'grayscale' : ''}`}
         />
-        <span className="absolute left-3 top-3 hidden rounded-full bg-stone-950/80 px-2.5 py-1 text-[11px] font-semibold text-stone-200 backdrop-blur sm:inline">
+        <span className="absolute left-3 top-3 hidden rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-ink sm:inline">
           {product.category.name}
         </span>
         {(soldOut || lowStock) && (
           <span
             className={`absolute right-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm ${
-              soldOut ? 'bg-stone-950/80 text-stone-100' : 'bg-amber-400 text-amber-950'
+              soldOut ? 'bg-ink text-white' : 'bg-mustard text-ink'
             }`}
           >
             {soldOut ? 'Esgotado' : `Últimas ${product.stock}`}
@@ -212,45 +201,31 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4">
-        <h3 className="font-semibold leading-snug text-stone-50">{product.name}</h3>
-        <p className="mt-1 line-clamp-2 flex-1 text-[13px] leading-snug text-stone-400 sm:text-sm sm:leading-relaxed">{product.description}</p>
+        <h3 className="font-semibold leading-snug text-ink">{product.name}</h3>
+        <p className="mt-1 line-clamp-2 flex-1 text-[13px] leading-snug text-muted sm:text-sm sm:leading-relaxed">{product.description}</p>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 sm:mt-4 sm:gap-3">
-          <p className="font-display text-xl tracking-wide text-orange-300 sm:text-2xl">{formatPrice(product.price)}</p>
+          <p className="font-display text-xl font-semibold text-brand sm:text-2xl">{formatPrice(product.price)}</p>
           {inCart > 0 ? (
-            <div className="flex items-center rounded-xl bg-orange-500/10 ring-1 ring-orange-500/30">
-              <button
-                className="flex size-9 items-center justify-center rounded-xl text-lg font-semibold text-orange-300 hover:bg-orange-300/15"
-                onClick={() => (inCart === 1 ? remove(product.id) : setQuantity(product.id, inCart - 1))}
-                aria-label={`Diminuir ${product.name}`}
-              >
-                −
-              </button>
-              <span className="w-7 text-center text-sm font-bold text-orange-200" aria-label={`Quantidade de ${product.name}`}>
-                {inCart}
-              </span>
-              <button
-                className="flex size-9 items-center justify-center rounded-xl text-lg font-semibold text-orange-300 hover:bg-orange-300/15 disabled:text-orange-300"
-                onClick={() => setQuantity(product.id, inCart + 1)}
-                disabled={inCart >= product.stock}
-                aria-label={`Aumentar ${product.name}`}
-              >
-                +
-              </button>
-            </div>
+            <QuantityStepper
+              name={product.name}
+              value={inCart}
+              min={0}
+              max={product.stock}
+              onChange={(quantity) => (quantity === 0 ? remove(product.id) : setQuantity(product.id, quantity))}
+            />
           ) : (
-            <button
+            <Button
+              variant={soldOut ? 'secondary' : 'primary'}
               disabled={soldOut}
+              className="min-h-11 px-3 sm:min-h-9 sm:py-2"
               onClick={() => {
                 add(product)
                 notify(`${product.name} foi para o carrinho`)
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-400 px-3 py-1.5 text-xs font-semibold sm:px-3.5 sm:py-2 sm:text-sm text-stone-950 shadow-sm shadow-orange-500/20 transition hover:bg-orange-300 active:scale-[0.97] disabled:bg-stone-800 disabled:text-stone-400 disabled:shadow-none"
             >
-              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
+              {!soldOut && <Icon name="plus" className="size-4" strokeWidth={2.5} />}
               {soldOut ? 'Esgotado' : 'Adicionar'}
-            </button>
+            </Button>
           )}
         </div>
       </div>

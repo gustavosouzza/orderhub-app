@@ -1,16 +1,20 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/AuthContext'
 import { useCart } from '../cart/CartContext'
 import { ApiError, api } from '../lib/api'
+import { usePageTitle } from '../lib/usePageTitle'
 import { formatPrice } from '../lib/format'
 import type { CheckoutResponse, Order } from '../lib/types'
 import { FoodArt } from '../components/FoodArt'
+import { Icon } from '../components/Icon'
+import { QuantityStepper } from '../components/QuantityStepper'
 import { useToast } from '../components/Toast'
-import { Button, EmptyState, ErrorState, PageHeader } from '../components/ui'
+import { Button, ButtonLink, EmptyState, ErrorState, PageHeader } from '../components/ui'
 
 export function CartPage() {
+  usePageTitle('Seu pedido')
   const { items, total, setQuantity, remove, clear } = useCart()
   const { user } = useAuth()
   const navigate = useNavigate()
@@ -21,16 +25,17 @@ export function CartPage() {
 
   if (items.length === 0) {
     return (
-      <EmptyState
-        icon="bag"
-        title="Seu carrinho está vazio"
-        description="Escolha algo no cardápio para fechar o pedido."
-        action={
-          <Link to="/" className="font-semibold text-orange-400 hover:text-orange-500">
-            Ver o cardápio →
-          </Link>
-        }
-      />
+      <div>
+        <PageHeader title="Seu pedido" />
+        <EmptyState
+          icon="bag"
+          title="Seu carrinho está vazio"
+          description="Escolha algo no cardápio para fechar o pedido."
+          action={
+            <ButtonLink to="/">Ver o cardápio</ButtonLink>
+          }
+        />
+      </div>
     )
   }
 
@@ -47,10 +52,18 @@ export function CartPage() {
         auth: true,
         body: { items: items.map((item) => ({ productId: item.productId, quantity: item.quantity })) },
       })
-      clear()
       queryClient.invalidateQueries({ queryKey: ['products'] })
-      const session = await api<CheckoutResponse>(`/orders/${order.id}/checkout`, { method: 'POST', auth: true })
-      window.location.assign(session.checkoutUrl)
+      try {
+        const session = await api<CheckoutResponse>(`/orders/${order.id}/checkout`, { method: 'POST', auth: true })
+        clear()
+        window.location.assign(session.checkoutUrl)
+      } catch {
+        // O pedido já existe: tentar de novo pelo carrinho criaria outro. Quem retoma o pagamento é a página dele.
+        clear()
+        navigate(`/orders/${order.id}`, {
+          state: { checkoutError: 'O pedido foi criado, mas não conseguimos abrir o pagamento. Tente de novo em “Pagar agora”.' },
+        })
+      }
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Não foi possível fechar o pedido.')
       setSubmitting(false)
@@ -59,64 +72,47 @@ export function CartPage() {
 
   return (
     <div>
-      <PageHeader title="Seu pedido" description="Preço e estoque são conferidos de novo pelo servidor ao fechar o pedido." />
+      <PageHeader title="Seu pedido" description="Confira os itens antes de ir para o pagamento." />
       <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
-        <ul className="divide-y divide-stone-800 overflow-hidden rounded-3xl bg-stone-900 ring-1 ring-stone-800">
+        <ul className="divide-y divide-line card overflow-hidden">
           {items.map((item) => (
-            <li key={item.productId} className="flex flex-wrap items-center gap-4 p-4 sm:flex-nowrap">
-              <FoodArt name={item.name} category={item.category} imageUrl={item.imageUrl} className="size-20 shrink-0 rounded-2xl" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold text-stone-50">{item.name}</p>
-                <p className="text-sm text-stone-400">{formatPrice(item.price)} cada</p>
+            <li key={item.productId} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 p-4 sm:grid-cols-[auto_1fr_auto_6rem_auto]">
+              <FoodArt name={item.name} category={item.category} imageUrl={item.imageUrl} className="size-20 shrink-0 rounded-xl" />
+              <div className="min-w-0">
+                <p className="font-semibold text-ink">{item.name}</p>
+                <p className="text-sm text-muted">{formatPrice(item.price)} cada</p>
               </div>
-              <div className="ml-auto flex items-center rounded-xl ring-1 ring-stone-800 sm:ml-0">
-                <button
-                  className="px-3 py-1.5 text-stone-400 hover:text-stone-50 disabled:text-stone-600"
-                  onClick={() => setQuantity(item.productId, item.quantity - 1)}
-                  disabled={item.quantity <= 1}
-                  aria-label={`Diminuir ${item.name}`}
-                >
-                  −
-                </button>
-                <span className="w-8 text-center text-sm font-semibold" aria-label={`Quantidade de ${item.name}`}>
-                  {item.quantity}
-                </span>
-                <button
-                  className="px-3 py-1.5 text-stone-400 hover:text-stone-50 disabled:text-stone-600"
-                  onClick={() => setQuantity(item.productId, item.quantity + 1)}
-                  disabled={item.quantity >= item.stock}
-                  aria-label={`Aumentar ${item.name}`}
-                >
-                  +
-                </button>
-              </div>
-              <p className="w-24 text-right font-bold">{formatPrice(item.price * item.quantity)}</p>
               <button
                 onClick={() => {
                   remove(item.productId)
                   notify(`${item.name} saiu do carrinho`, 'info')
                 }}
-                className="rounded-lg p-2 text-stone-500 hover:bg-stone-800 hover:text-rose-400"
+                className="flex size-11 items-center justify-center self-start rounded-lg text-muted hover:bg-sunken hover:text-danger sm:order-last sm:size-9 sm:self-center"
                 aria-label={`Remover ${item.name}`}
               >
-                ✕
+                <Icon name="close" className="size-4" strokeWidth={2} />
               </button>
+              {/* No celular, quantidade e subtotal formam a segunda linha; a partir de sm viram colunas. */}
+              <div className="col-span-3 flex items-center justify-between sm:contents">
+                <QuantityStepper name={item.name} value={item.quantity} max={item.stock} onChange={(quantity) => setQuantity(item.productId, quantity)} />
+                <p className="text-right font-bold">{formatPrice(item.price * item.quantity)}</p>
+              </div>
             </li>
           ))}
         </ul>
 
-        <aside className="h-fit rounded-3xl bg-stone-900 p-6 ring-1 ring-stone-800 lg:sticky lg:top-24">
-          <h2 className="font-semibold text-stone-50">Resumo</h2>
+        <aside className="h-fit card p-6 lg:sticky lg:top-24">
+          <h2 className="font-semibold text-ink">Resumo</h2>
           <dl className="mt-4 space-y-2 text-sm">
-            <div className="flex justify-between text-stone-400">
+            <div className="flex justify-between text-muted">
               <dt>Itens</dt>
               <dd>{items.reduce((sum, item) => sum + item.quantity, 0)}</dd>
             </div>
-            <div className="flex justify-between text-stone-400">
+            <div className="flex justify-between text-muted">
               <dt>Taxa de entrega</dt>
-              <dd className="font-semibold text-emerald-400">Grátis</dd>
+              <dd className="font-semibold text-success">Grátis</dd>
             </div>
-            <div className="flex justify-between border-t border-stone-800 pt-3 text-base font-bold text-stone-50">
+            <div className="flex justify-between border-t border-line pt-3 text-base font-bold text-ink">
               <dt>Total</dt>
               <dd>{formatPrice(total)}</dd>
             </div>
@@ -126,13 +122,11 @@ export function CartPage() {
               <ErrorState message={error} />
             </div>
           )}
-          <Button className="mt-6 w-full" onClick={checkout} loading={submitting}>
+          <Button className="mt-6 min-h-12 w-full" onClick={checkout} loading={submitting}>
             {user ? 'Fechar pedido e pagar' : 'Entrar para fechar o pedido'}
           </Button>
-          <div className="mt-4 flex items-start gap-2 rounded-xl bg-stone-950/40 p-3 text-xs text-stone-400">
-            <svg viewBox="0 0 24 24" className="mt-0.5 size-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z" />
-            </svg>
+          <div className="mt-4 flex items-start gap-2 rounded-xl bg-sunken/60 p-3 text-xs text-muted">
+            <Icon name="shield" className="mt-0.5 size-4 shrink-0 text-success" strokeWidth={2} />
             <span>Você será levado ao checkout de pagamento. Modo de teste: nenhum valor é cobrado.</span>
           </div>
         </aside>

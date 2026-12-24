@@ -2,37 +2,30 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { ApiError } from '../lib/api'
+import { usePageTitle } from '../lib/usePageTitle'
+import { Icon } from '../components/Icon'
 import { Button, Field, inputClass } from '../components/ui'
 
 function AuthCard({ title, subtitle, children }: { title: string; subtitle: ReactNode; children: ReactNode }) {
   return (
-    <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl bg-stone-900 shadow-xl shadow-black/30 ring-1 ring-stone-800 lg:grid-cols-2">
-      <div className="relative hidden min-h-[560px] overflow-hidden bg-black p-10 text-white lg:flex lg:flex-col lg:justify-between">
-        <img src="/produtos/x-burger.jpg" alt="" className="absolute inset-0 size-full object-cover" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/85 to-stone-950/20" aria-hidden="true" />
-        <p className="relative font-display text-xl uppercase tracking-wide">
-          Order<span className="text-orange-400">Hub</span>
-        </p>
-        <div className="relative">
-          <h2 className="title-display text-5xl leading-[0.95]">Do pedido à entrega, sem perder nenhuma etapa.</h2>
-          <ul className="mt-6 space-y-3 text-sm text-stone-300">
-            {['Login com JWT e perfis de cliente e admin', 'Pagamento pelo Stripe em modo de teste', 'Histórico de status de cada pedido'].map((item) => (
+    <div className="card mx-auto grid max-w-md overflow-hidden lg:max-w-5xl lg:grid-cols-2">
+      <div className="hidden flex-col bg-brand text-white lg:flex">
+        <img src="/produtos/x-burger.jpg" alt="" className="min-h-0 w-full flex-1 object-cover" />
+        <div className="p-10">
+          <h2 className="title-display text-4xl leading-tight">Do pedido à entrega, sem perder nenhuma etapa.</h2>
+          <ul className="mt-5 space-y-2.5 text-sm">
+            {['Peça em poucos cliques', 'Pague com segurança', 'Acompanhe até a entrega'].map((item) => (
               <li key={item} className="flex items-center gap-2.5">
-                <span className="flex size-5 items-center justify-center rounded-full bg-orange-500/20 text-orange-300">
-                  <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-                    <path d="M5 12l4 4 10-10" />
-                  </svg>
-                </span>
+                <Icon name="check" className="size-4 text-mustard" strokeWidth={3} />
                 {item}
               </li>
             ))}
           </ul>
         </div>
-        <p className="relative mt-8 text-xs text-stone-400">Projeto de demonstração. Nenhum valor é cobrado.</p>
       </div>
-      <div className="p-8 sm:p-12">
-        <h1 className="title-display text-4xl sm:text-5xl">{title}</h1>
-        <p className="mt-2 text-sm text-stone-400">{subtitle}</p>
+      <div className="p-6 sm:p-12">
+        <h1 className="title-display text-3xl sm:text-4xl">{title}</h1>
+        <p className="mt-2 text-sm text-muted">{subtitle}</p>
         <div className="mt-8">{children}</div>
       </div>
     </div>
@@ -47,6 +40,7 @@ function useRedirectAfterAuth() {
 }
 
 export function LoginPage() {
+  usePageTitle('Entrar')
   const { login } = useAuth()
   const redirect = useRedirectAfterAuth()
   const [email, setEmail] = useState('')
@@ -79,7 +73,7 @@ export function LoginPage() {
       subtitle={
         <>
           Não tem conta?{' '}
-          <Link to="/register" className="font-semibold text-orange-400 hover:text-orange-500">
+          <Link to="/register" className="font-semibold text-brand hover:text-brand-strong">
             Cadastre-se
           </Link>
         </>
@@ -93,7 +87,7 @@ export function LoginPage() {
           <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
         </Field>
         {error && (
-          <p className="rounded-xl bg-rose-500/10 px-3 py-2.5 text-sm text-rose-300" role="alert">
+          <p className="rounded-xl bg-danger-soft px-3 py-2.5 text-sm text-danger" role="alert">
             {error}
           </p>
         )}
@@ -101,9 +95,9 @@ export function LoginPage() {
           Entrar
         </Button>
       </form>
-      <div className="mt-6 rounded-2xl border border-dashed border-stone-700 p-4 text-sm">
-        <p className="font-medium text-stone-300">Contas de demonstração</p>
-        <p className="mt-0.5 text-xs text-stone-400">Clique para preencher o e-mail e a senha.</p>
+      <div className="mt-6 rounded-xl border border-dashed border-line-strong p-4 text-sm">
+        <p className="font-medium text-ink">Contas de demonstração</p>
+        <p className="mt-0.5 text-xs text-muted">Clique para preencher o e-mail e a senha.</p>
         <div className="mt-3 flex gap-2">
           <Button variant="secondary" className="flex-1" onClick={() => fillDemo('cliente')}>
             Cliente
@@ -118,6 +112,7 @@ export function LoginPage() {
 }
 
 export function RegisterPage() {
+  usePageTitle('Criar conta')
   const { register } = useAuth()
   const redirect = useRedirectAfterAuth()
   const [form, setForm] = useState({ name: '', email: '', password: '' })
@@ -154,7 +149,7 @@ export function RegisterPage() {
       subtitle={
         <>
           Já tem conta?{' '}
-          <Link to="/login" className="font-semibold text-orange-400 hover:text-orange-500">
+          <Link to="/login" className="font-semibold text-brand hover:text-brand-strong">
             Entrar
           </Link>
         </>
@@ -171,7 +166,7 @@ export function RegisterPage() {
           <input type="password" required value={form.password} onChange={set('password')} className={inputClass} autoComplete="new-password" />
         </Field>
         {error && Object.keys(errors).length === 0 && (
-          <p className="rounded-xl bg-rose-500/10 px-3 py-2.5 text-sm text-rose-300" role="alert">
+          <p className="rounded-xl bg-danger-soft px-3 py-2.5 text-sm text-danger" role="alert">
             {error}
           </p>
         )}

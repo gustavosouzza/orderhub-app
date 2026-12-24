@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider } from './auth/AuthContext'
 import { CartProvider } from './cart/CartContext'
 import { App } from './App'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { ToastProvider } from './components/Toast'
 import './index.css'
 
@@ -21,7 +22,9 @@ createRoot(document.getElementById('root')!).render(
         <AuthProvider>
           <CartProvider>
             <ToastProvider>
-              <App />
+              <ErrorBoundary>
+                <App />
+              </ErrorBoundary>
             </ToastProvider>
           </CartProvider>
         </AuthProvider>

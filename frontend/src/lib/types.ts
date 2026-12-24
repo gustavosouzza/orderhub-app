@@ -42,15 +42,6 @@ export interface Product {
   category: Category
 }
 
-export interface ProductInput {
-  name: string
-  description: string
-  price: number
-  stock: number
-  imageUrl: string
-  categoryId: number
-}
-
 export interface CustomerSummary {
   id: number
   name: string

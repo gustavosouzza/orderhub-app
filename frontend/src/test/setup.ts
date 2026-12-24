@@ -6,3 +6,11 @@ afterEach(() => {
   cleanup()
   localStorage.clear()
 })
+
+// O jsdom ainda não implementa a abertura de <dialog>.
+HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+  this.open = true
+}
+HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+  this.open = false
+}

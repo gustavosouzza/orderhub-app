@@ -65,14 +65,14 @@ public class FakeCheckoutController {
                 <meta name="viewport" content="width=device-width,initial-scale=1">
                 <title>Checkout simulado</title>
                 <style>
-                body{font-family:system-ui,sans-serif;background:#f4f4f5;margin:0;display:grid;place-items:center;min-height:100vh;color:#18181b}
-                .card{background:#fff;border-radius:16px;box-shadow:0 10px 30px #0000001a;padding:32px;width:min(420px,92vw)}
-                .tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
-                h1{font-size:20px;margin:12px 0 4px}p{color:#52525b;margin:0 0 20px;font-size:14px}
-                table{width:100%%;border-collapse:collapse;font-size:14px}td{padding:8px 0;border-bottom:1px solid #e4e4e7}
-                td:last-child{text-align:right}.q{color:#71717a}.total td{font-weight:700;border:0;padding-top:16px}
-                button{font:inherit;width:100%%;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px}
-                .pay{background:#ea580c;color:#fff}.cancel{background:#f4f4f5;color:#3f3f46}
+                body{font-family:system-ui,sans-serif;background:#fff8ec;margin:0;display:grid;place-items:center;min-height:100vh;color:#2b1a12}
+                .card{background:#fff;border-radius:24px;border:1px solid #ecdfc8;box-shadow:0 10px 30px #4a2c141f;padding:32px;width:min(420px,92vw)}
+                .tag{display:inline-block;background:#fff0c7;color:#84480a;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+                h1{font-size:20px;margin:12px 0 4px}p{color:#6b5548;margin:0 0 20px;font-size:14px}
+                table{width:100%%;border-collapse:collapse;font-size:14px}td{padding:8px 0;border-bottom:1px solid #ecdfc8}
+                td:last-child{text-align:right}.q{color:#6b5548}.total td{font-weight:700;border:0;padding-top:16px}
+                button{font:inherit;width:100%%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px}
+                .pay{background:#d6321f;color:#fff}.cancel{background:#f8eedd;color:#2b1a12}
                 </style></head><body><div class="card">
                 <span class="tag">Modo de demonstração</span>
                 <h1>Pedido #%d</h1>

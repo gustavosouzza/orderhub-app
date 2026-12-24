@@ -174,8 +174,8 @@ No `docker compose`, os e-mails vão para o [Mailpit](https://mailpit.axllent.or
 ## Testes
 
 ```bash
-cd backend && mvn verify      # 80 testes; precisa do Docker rodando (Testcontainers)
-cd frontend && npm test       # 14 testes
+cd backend && mvn verify      # 95 testes; precisa do Docker rodando (Testcontainers)
+cd frontend && npm test       # 35 testes
 ```
 
 | Tipo | Ferramentas | O que cobre |
@@ -185,7 +185,7 @@ cd frontend && npm test       # 14 testes
 | Gateway | JUnit | Assinatura do Stripe válida, inválida e payload adulterado |
 | Integração | `@SpringBootTest`, MockMvc, Testcontainers (PostgreSQL) | Fluxo completo pela API, 401/403/404/409, expiração, concorrência no estoque |
 | E-mail | Testcontainers (Mailpit) | Um e-mail por etapa, destinatário e conteúdo conferidos na caixa do Mailpit |
-| Front | Vitest, Testing Library | Carrinho, login, rotas protegidas por perfil |
+| Front | Vitest, Testing Library | Carrinho, login, rotas por perfil, fechamento e cancelamento do pedido, volta do pagamento, cardápio do admin |
 
 Cobertura de linhas do back end: 85% (relatório do JaCoCo em `backend/target/site/jacoco`, publicado como artefato no CI).
 

@@ -11,7 +11,7 @@ function Star({ fill, className }: { fill: number; className: string }) {
       <defs>
         <linearGradient id={id}>
           <stop offset={`${fill * 100}%`} stopColor="#f59e0b" />
-          <stop offset={`${fill * 100}%`} stopColor="#44403c" />
+          <stop offset={`${fill * 100}%`} stopColor="#e0d2ba" />
         </linearGradient>
       </defs>
       <path d={STAR_PATH} fill={`url(#${id})`} strokeLinejoin="round" />
@@ -53,7 +53,7 @@ export function StarInput({
         {[1, 2, 3, 4, 5].map((star) => (
           <label
             key={star}
-            className="cursor-pointer rounded-lg p-0.5 transition hover:scale-110 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-orange-500"
+            className="cursor-pointer rounded-lg p-0.5 transition hover:scale-110 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand"
             onMouseEnter={() => setHover(star)}
           >
             <input
@@ -69,7 +69,7 @@ export function StarInput({
           </label>
         ))}
       </fieldset>
-      <span className="min-w-20 text-sm font-medium text-stone-400" aria-live="polite">
+      <span className="min-w-20 text-sm font-medium text-muted" aria-live="polite">
         {shown ? RATING_LABEL[shown] : 'Toque nas estrelas'}
       </span>
     </div>

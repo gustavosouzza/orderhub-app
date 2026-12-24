@@ -42,7 +42,7 @@ export function OrderReviewCard({ orderId, isOwner }: { orderId: number; isOwner
 
   if (review.isPending) {
     return (
-      <section className="rounded-3xl bg-stone-900 p-6 ring-1 ring-stone-800" aria-label="Carregando avaliação">
+      <section className="card p-6" aria-label="Carregando avaliação">
         <Skeleton className="h-5 w-40" />
         <Skeleton className="mt-4 h-9 w-56" />
       </section>
@@ -53,15 +53,15 @@ export function OrderReviewCard({ orderId, isOwner }: { orderId: number; isOwner
   if (review.data) {
     const data = review.data
     return (
-      <section className="rounded-3xl bg-stone-900 p-6 ring-1 ring-stone-800">
+      <section className="card p-6">
         <h2 className="font-semibold">{isOwner ? 'Sua avaliação' : 'Avaliação do cliente'}</h2>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <Stars value={data.rating} size="size-6" />
-          <span className="text-sm font-semibold text-stone-100">{RATING_LABEL[data.rating]}</span>
-          <span className="text-xs text-stone-500">em {formatDateTime(data.createdAt)}</span>
+          <span className="text-sm font-semibold text-ink">{RATING_LABEL[data.rating]}</span>
+          <span className="text-xs text-muted">em {formatDateTime(data.createdAt)}</span>
         </div>
         {data.comment && (
-          <blockquote className="mt-4 rounded-2xl bg-stone-950/40 px-4 py-3 text-sm text-stone-300">“{data.comment}”</blockquote>
+          <blockquote className="mt-4 rounded-xl bg-sunken/60 px-4 py-3 text-sm text-ink">“{data.comment}”</blockquote>
         )}
       </section>
     )
@@ -69,7 +69,7 @@ export function OrderReviewCard({ orderId, isOwner }: { orderId: number; isOwner
 
   if (!isOwner) {
     return (
-      <section className="rounded-3xl bg-stone-900 p-6 text-sm text-stone-400 ring-1 ring-stone-800">
+      <section className="card p-6 text-sm text-muted">
         O cliente ainda não avaliou este pedido.
       </section>
     )
@@ -81,14 +81,14 @@ export function OrderReviewCard({ orderId, isOwner }: { orderId: number; isOwner
   }
 
   return (
-    <form onSubmit={submit} className="rounded-3xl bg-gradient-to-br from-orange-500/15 via-stone-900 to-stone-900 p-6 ring-1 ring-orange-500/30">
-      <h2 className="text-lg font-semibold text-stone-50">Como foi o seu pedido?</h2>
-      <p className="mt-1 text-sm text-stone-400">Sua nota ajuda a lanchonete a melhorar. Leva 10 segundos.</p>
+    <form onSubmit={submit} className="rounded-card bg-mustard-soft p-6 ring-1 ring-mustard">
+      <h2 className="text-lg font-semibold text-ink">Como foi o seu pedido?</h2>
+      <p className="mt-1 text-sm text-muted">Sua nota ajuda a lanchonete a melhorar. Leva 10 segundos.</p>
       <div className="mt-4">
         <StarInput value={rating} onChange={setRating} name={`rating-${orderId}`} />
       </div>
       <div className="mt-4">
-        <label htmlFor={commentId} className="mb-1.5 block text-sm font-medium text-stone-300">
+        <label htmlFor={commentId} className="mb-1.5 block text-sm font-medium text-ink">
           Comentário (opcional)
         </label>
         <textarea
@@ -99,11 +99,11 @@ export function OrderReviewCard({ orderId, isOwner }: { orderId: number; isOwner
           placeholder="Conte o que achou do lanche e da entrega"
           className={`${inputClass} resize-none`}
         />
-        <span className="mt-1 block text-right text-xs text-stone-500">
+        <span className="mt-1 block text-right text-xs text-muted">
           {comment.length}/{MAX_COMMENT}
         </span>
       </div>
-      {send.isError && <p className="mb-3 text-sm text-rose-300">{send.error.message}</p>}
+      {send.isError && <p className="mb-3 text-sm text-danger">{send.error.message}</p>}
       <Button type="submit" disabled={rating === 0} loading={send.isPending}>
         Enviar avaliação
       </Button>

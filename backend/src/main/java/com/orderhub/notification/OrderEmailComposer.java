@@ -75,32 +75,32 @@ public class OrderEmailComposer {
                     "Pedido recebido!",
                     "Seus itens estão reservados. Conclua o pagamento até as " + HOUR.format(order.getExpiresAt())
                             + " para começarmos a preparar.",
-                    "Aguardando pagamento", "#f59e0b", "Pagar agora", orderUrl, false);
+                    "Aguardando pagamento", "#a85d08", "Pagar agora", orderUrl, false);
             case PAID -> new Content(
                     "Pagamento aprovado: pedido " + number,
                     "Pagamento aprovado!",
                     "Já estamos preparando seu pedido. Avisamos assim que ele sair para entrega.",
-                    "Pagamento aprovado", "#16a34a", "Acompanhar pedido", orderUrl, false);
+                    "Pagamento aprovado", "#17694a", "Acompanhar pedido", orderUrl, false);
             case SHIPPED -> new Content(
                     "Seu pedido " + number + " saiu para entrega",
                     "Saiu para entrega!",
                     "O entregador já está a caminho. Fique de olho na campainha.",
-                    "A caminho", "#2563eb", "Acompanhar pedido", orderUrl, false);
+                    "A caminho", "#5b3fa8", "Acompanhar pedido", orderUrl, false);
             case DELIVERED -> new Content(
                     "Pedido " + number + " entregue",
                     "Pedido entregue. Bom apetite!",
                     "Esperamos que tenha gostado. Quando bater a fome de novo, é só pedir.",
-                    "Entregue", "#16a34a", "Pedir de novo", menuUrl, false);
+                    "Entregue", "#17694a", "Pedir de novo", menuUrl, false);
             case CANCELLED -> new Content(
                     "Pedido " + number + " cancelado",
                     "Pedido cancelado",
                     "Seu pedido foi cancelado e nenhum valor foi cobrado.",
-                    "Cancelado", "#dc2626", "Ver cardápio", menuUrl, true);
+                    "Cancelado", "#9b1239", "Ver cardápio", menuUrl, true);
             case EXPIRED -> new Content(
                     "O prazo de pagamento do pedido " + number + " acabou",
                     "O prazo de pagamento acabou",
                     "Não recebemos o pagamento a tempo, então o pedido foi cancelado e nenhum valor foi cobrado.",
-                    "Expirado", "#dc2626", "Fazer novo pedido", menuUrl, true);
+                    "Expirado", "#9b1239", "Fazer novo pedido", menuUrl, true);
         };
     }
 

@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router'
+import { lazy } from 'react'
+import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { CatalogPage } from './pages/CatalogPage'
@@ -7,10 +8,8 @@ import { LoginPage, RegisterPage } from './pages/AuthPages'
 import { OrdersPage } from './pages/OrdersPage'
 import { OrderDetailPage } from './pages/OrderDetailPage'
 import { CheckoutCancelPage, CheckoutSuccessPage, NotFoundPage } from './pages/CheckoutResultPage'
-import { AdminOrdersPage } from './pages/admin/AdminOrdersPage'
-import { AdminProductsPage } from './pages/admin/AdminProductsPage'
-import { AdminReviewsPage } from './pages/admin/AdminReviewsPage'
-import { AdminLayout } from './pages/admin/AdminLayout'
+
+const AdminArea = lazy(() => import('./pages/admin/AdminArea'))
 
 export function App() {
   return (
@@ -27,12 +26,7 @@ export function App() {
           <Route path="checkout/cancel" element={<CheckoutCancelPage />} />
         </Route>
         <Route element={<ProtectedRoute admin />}>
-          <Route path="admin" element={<AdminLayout />}>
-            <Route index element={<Navigate to="orders" replace />} />
-            <Route path="orders" element={<AdminOrdersPage />} />
-            <Route path="products" element={<AdminProductsPage />} />
-            <Route path="reviews" element={<AdminReviewsPage />} />
-          </Route>
+          <Route path="admin/*" element={<AdminArea />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

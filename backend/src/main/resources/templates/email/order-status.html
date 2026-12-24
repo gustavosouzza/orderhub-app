@@ -6,10 +6,10 @@
   <title th:text="${c.subject}">OrderHub</title>
 </head>
 <!--/* E-mail em tabelas e estilos inline: é o que funciona no Gmail, Outlook e celular. */-->
-<body style="margin:0;padding:0;background:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:#18181b;">
+<body style="margin:0;padding:0;background:#fff8ec;font-family:Arial,Helvetica,sans-serif;color:#2b1a12;">
 <!--/* Prévia que aparece na lista da caixa de entrada; os espaços invisíveis evitam que o resto do e-mail entre nela. */-->
 <div style="display:none;max-height:0;overflow:hidden;"><span th:text="${c.message}">Prévia</span>&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff8ec;padding:24px 12px;">
   <tr>
     <td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
@@ -19,8 +19,8 @@
           <td style="padding:0 4px 16px;">
             <table role="presentation" cellpadding="0" cellspacing="0">
               <tr>
-                <td style="background:#ea580c;border-radius:10px;width:36px;height:36px;text-align:center;font-size:18px;font-weight:bold;color:#ffffff;">O</td>
-                <td style="padding-left:10px;font-size:20px;font-weight:bold;">Order<span style="color:#ea580c;">Hub</span></td>
+                <td style="background:#d6321f;border-radius:10px;width:36px;height:36px;text-align:center;font-size:18px;font-weight:bold;color:#ffffff;">O</td>
+                <td style="padding-left:10px;font-size:20px;font-weight:bold;">Order<span style="color:#d6321f;">Hub</span></td>
               </tr>
             </table>
           </td>
@@ -30,12 +30,12 @@
         <tr>
           <td style="background:#ffffff;border-radius:16px;overflow:hidden;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-              <tr><td th:style="'height:6px;background:' + ${c.accent} + ';'" style="height:6px;background:#ea580c;"></td></tr>
+              <tr><td th:style="'height:6px;background:' + ${c.accent} + ';'" style="height:6px;background:#d6321f;"></td></tr>
               <tr>
                 <td style="padding:28px 28px 8px;">
                   <span th:text="${c.badge}" th:style="'display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:bold;color:#ffffff;background:' + ${c.accent} + ';'">Status</span>
                   <h1 style="margin:16px 0 8px;font-size:24px;line-height:1.25;" th:text="${c.headline}">Pedido recebido!</h1>
-                  <p style="margin:0;font-size:15px;line-height:1.6;color:#52525b;">
+                  <p style="margin:0;font-size:15px;line-height:1.6;color:#6b5548;">
                     Olá, <strong th:text="${firstName}">Cliente</strong>. <span th:text="${c.message}">Mensagem</span>
                   </p>
                 </td>
@@ -47,9 +47,9 @@
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                     <tr>
                       <td th:each="s : ${steps}" align="center" width="25%" style="vertical-align:top;">
-                        <div th:style="${s.done} ? 'width:28px;height:28px;line-height:28px;border-radius:999px;margin:0 auto;font-size:14px;font-weight:bold;color:#ffffff;background:#ea580c;' : 'width:28px;height:28px;line-height:28px;border-radius:999px;margin:0 auto;font-size:14px;font-weight:bold;color:#a1a1aa;background:#f4f4f5;'"
+                        <div th:style="${s.done} ? 'width:28px;height:28px;line-height:28px;border-radius:999px;margin:0 auto;font-size:14px;font-weight:bold;color:#ffffff;background:#d6321f;' : 'width:28px;height:28px;line-height:28px;border-radius:999px;margin:0 auto;font-size:14px;font-weight:bold;color:#6b5548;background:#f8eedd;'"
                              th:text="${s.done} ? '✓' : ${sStat.count}">1</div>
-                        <div th:style="${s.current} ? 'margin-top:6px;font-size:12px;font-weight:bold;color:#18181b;' : 'margin-top:6px;font-size:12px;color:#71717a;'"
+                        <div th:style="${s.current} ? 'margin-top:6px;font-size:12px;font-weight:bold;color:#2b1a12;' : 'margin-top:6px;font-size:12px;color:#6b5548;'"
                              th:text="${s.label}">Recebido</div>
                       </td>
                     </tr>
@@ -61,34 +61,34 @@
               <tr>
                 <td style="padding:24px 28px 8px;">
                   <a th:href="${c.ctaUrl}" href="#" th:text="${c.ctaLabel}"
-                     style="display:inline-block;background:#ea580c;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 22px;border-radius:10px;">Acompanhar pedido</a>
+                     style="display:inline-block;background:#d6321f;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 22px;border-radius:10px;">Acompanhar pedido</a>
                 </td>
               </tr>
 
               <!--/* Resumo do pedido */-->
               <tr>
                 <td style="padding:24px 28px 28px;">
-                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e4e4e7;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #ecdfc8;">
                     <tr>
-                      <td colspan="3" style="padding:16px 0 8px;font-size:13px;font-weight:bold;color:#71717a;text-transform:uppercase;letter-spacing:0.5px;">
+                      <td colspan="3" style="padding:16px 0 8px;font-size:13px;font-weight:bold;color:#6b5548;text-transform:uppercase;letter-spacing:0.5px;">
                         Pedido <span th:text="${number}">#1</span>
                       </td>
                     </tr>
                     <tr th:each="l : ${lines}">
                       <td width="56" style="padding:8px 0;">
                         <img th:if="${l.imageUrl}" th:src="${l.imageUrl}" src="" width="48" height="48" alt=""
-                             style="display:block;width:48px;height:48px;border-radius:8px;object-fit:cover;background:#f4f4f5;">
-                        <div th:unless="${l.imageUrl}" style="width:48px;height:48px;border-radius:8px;background:#ffedd5;"></div>
+                             style="display:block;width:48px;height:48px;border-radius:8px;object-fit:cover;background:#fff8ec;">
+                        <div th:unless="${l.imageUrl}" style="width:48px;height:48px;border-radius:8px;background:#f8eedd;"></div>
                       </td>
                       <td style="padding:8px 8px;font-size:14px;">
                         <span th:text="${l.name}">Item</span><br>
-                        <span style="color:#71717a;font-size:13px;" th:text="${l.quantity} + ' un.'">1 un.</span>
+                        <span style="color:#6b5548;font-size:13px;" th:text="${l.quantity} + ' un.'">1 un.</span>
                       </td>
                       <td align="right" style="padding:8px 0;font-size:14px;white-space:nowrap;" th:text="${l.subtotal}">R$ 0,00</td>
                     </tr>
                     <tr>
-                      <td colspan="2" style="padding:14px 0 0;border-top:1px solid #e4e4e7;font-size:15px;font-weight:bold;">Total</td>
-                      <td align="right" style="padding:14px 0 0;border-top:1px solid #e4e4e7;font-size:17px;font-weight:bold;white-space:nowrap;" th:text="${total}">R$ 0,00</td>
+                      <td colspan="2" style="padding:14px 0 0;border-top:1px solid #ecdfc8;font-size:15px;font-weight:bold;">Total</td>
+                      <td align="right" style="padding:14px 0 0;border-top:1px solid #ecdfc8;font-size:17px;font-weight:bold;white-space:nowrap;" th:text="${total}">R$ 0,00</td>
                     </tr>
                   </table>
                 </td>
@@ -99,8 +99,8 @@
 
         <!--/* Rodapé */-->
         <tr>
-          <td style="padding:20px 8px;text-align:center;font-size:12px;line-height:1.6;color:#a1a1aa;">
-            Você recebeu este e-mail porque fez um pedido no <a th:href="${frontendUrl}" href="#" style="color:#71717a;">OrderHub</a>.<br>
+          <td style="padding:20px 8px;text-align:center;font-size:12px;line-height:1.6;color:#6b5548;">
+            Você recebeu este e-mail porque fez um pedido no <a th:href="${frontendUrl}" href="#" style="color:#6b5548;">OrderHub</a>.<br>
             Loja de demonstração: pagamentos em modo de teste, nenhum valor é cobrado.
           </td>
         </tr>

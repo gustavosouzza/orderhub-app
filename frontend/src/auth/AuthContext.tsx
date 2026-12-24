@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { api, loadSession, saveSession } from '../lib/api'
 import type { TokenResponse, User } from '../lib/types'
 
@@ -12,18 +13,31 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
+/** Consultas iguais para todo mundo; o resto do cache pertence a quem está logado. */
+const PUBLIC_QUERIES = ['products', 'categories']
+
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient()
   const [user, setUser] = useState<User | null>(() => loadSession()?.user ?? null)
 
   useEffect(() => {
-    const sync = () => setUser(loadSession()?.user ?? null)
+    let currentId = loadSession()?.user.id
+    const sync = () => {
+      const next = loadSession()?.user ?? null
+      // Trocou de usuário: os dados do anterior não podem aparecer para o próximo.
+      if (next?.id !== currentId) {
+        currentId = next?.id
+        queryClient.removeQueries({ predicate: (query) => !PUBLIC_QUERIES.includes(String(query.queryKey[0])) })
+      }
+      setUser(next)
+    }
     window.addEventListener('orderhub:session', sync)
     window.addEventListener('storage', sync)
     return () => {
       window.removeEventListener('orderhub:session', sync)
       window.removeEventListener('storage', sync)
     }
-  }, [])
+  }, [queryClient])
 
   const login = useCallback(async (email: string, password: string) => {
     const session = await api<TokenResponse>('/auth/login', { method: 'POST', body: { email, password } })

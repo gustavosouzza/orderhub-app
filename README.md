@@ -32,6 +32,7 @@ No checkout do Stripe, use o cartão de teste `4242 4242 4242 4242`, qualquer da
 - Máquina de status do pedido, com histórico de quem mudou e quando
 - Pedido não pago expira em 30 minutos e devolve o estoque
 - E-mail para o cliente a cada etapa (pedido recebido, pagamento aprovado, saiu para entrega, entregue, cancelado, expirado), com template HTML, enviado depois do commit e em segundo plano
+- Avaliação do pedido entregue, com nota de 1 a 5 estrelas e comentário, e uma aba de avaliações no painel admin
 - Painel admin com indicadores (faturamento, ticket médio, pedidos para despachar), gestão do cardápio e despacho de pedidos
 - Interface responsiva: barra de navegação inferior no celular, linha do tempo do pedido, skeletons de carregamento e avisos (toasts) a cada ação
 - Erros no padrão RFC 7807 (`ProblemDetail`) e documentação no Swagger
@@ -219,7 +220,7 @@ Cobertura de linhas do back end: 85% (relatório do JaCoCo em `backend/target/si
 
 Fora do escopo, por decisão: frete real, nota fiscal e múltiplos vendedores.
 
-Próximos passos: cupom de desconto, e-mail de confirmação, reembolso pelo painel admin, cache do catálogo com Redis e upload de imagem de produto.
+Próximos passos: cupom de desconto, reembolso pelo painel admin, cache do catálogo com Redis e upload de imagem de produto.
 
 ## Créditos das fotos
 
